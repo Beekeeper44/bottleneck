@@ -45,6 +45,12 @@ Every attempt is saved in bn_fix_log with who, what and any error.
 Approvals show in admin as Alan Bailey, as they do from Merge.
 For 24 hours after a fix the app shows the new sports itself, while Metabase catches up.
 
+## Views
+
+Cards shows each card's picture, subgrades, sports, order and value. Table shows the list. The choice is remembered.
+Click a picture to open front and back with all details. Left and right arrows move between cards.
+Pictures, subgrades, order and value come from question 51382.
+
 ## Pass
 
 Hides a mismatch that is correct, for everyone. "Passed (n)" lists them with Put back.

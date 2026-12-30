@@ -92,7 +92,8 @@ async function read(kind, id) {
 // GET /cards/{id} leaves these out. Merge takes them from the card's last review, but that can be
 // older than the card (moved to another set or parallel since), and approving with it would move
 // the card back. So they come from the live database, through this saved question.
-const LIVE_CARD = '51415';
+const LIVE_CARD = '51415', LIVE_PARAM = '9389c628-5cb5-4737-a68c-0ce8024a2ae4';
+let liveParam = null;
 const IDS = ['setId', 'cardTypeId', 'subsetId', 'parallelId'];
 const TEXT = ['year', 'endYear', 'brand', 'searchBrand', 'setName', 'setNumber', 'subset', 'insert', 'parallelName', 'parallelNumber', 'parallelTotal',
   'playerName', 'team', 'labelPlayerName', 'labelSetName', 'labelParallel', 'rarity', 'holo', 'promo', 'edition', 'isFullArt', 'isRookie', 'isRelic', 'language'];
@@ -102,14 +103,29 @@ async function liveRow(id) {
   const stop = (why) => new Error(`Could not look up this card's set (${why}). Nothing was changed.`);
   const host = env('METABASE_HOST').replace(/\/+$/, ''), key = env('METABASE_API_KEY');
   if (!host || !key) throw stop('METABASE_HOST or METABASE_API_KEY is missing');
-  const parameters = JSON.stringify([{ type: 'category', target: ['variable', ['template-tag', 'card_id']], value: id }]);
-  let r, d;
-  try {
-    r = await fetch(`${host}/api/card/${LIVE_CARD}/query/json`, { method: 'POST',
-      headers: { 'x-api-key': key, 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams({ parameters, format_rows: 'false' }).toString() });
-    d = await r.json();
-  } catch { throw stop('Metabase did not answer'); }
-  if (!r.ok || !Array.isArray(d)) throw stop(`Metabase question ${LIVE_CARD}: ${String(d?.error || d?.message || 'HTTP ' + r.status).slice(0, 160)}`);
+  const auth = { 'x-api-key': key }, url = `${host}/api/card/${LIVE_CARD}`;
+  // Metabase refuses a filter value without the filter's own ID, so read that from the question first.
+  liveParam ??= fetch(url, { headers: auth }).then(async (r) => {
+    if (!r.ok) throw stop(`Metabase question ${LIVE_CARD}: HTTP ${r.status}${r.status === 403 ? ', the API key cannot open it' : ''}`);
+    const q = await r.json(), p = (q.parameters || []).find((x) => x.slug === 'card_id');
+    const tag = q.dataset_query?.native?.['template-tags']?.card_id || (q.dataset_query?.stages || []).map((s) => s?.['template-tags']?.card_id).find(Boolean);
+    return p?.id || tag?.id || LIVE_PARAM;
+  }).catch((e) => { liveParam = null; throw /Nothing was changed/.test(e.message) ? e : stop('Metabase did not answer'); });
+  const pid = await liveParam, target = ['variable', ['template-tag', 'card_id']];
+  const asForm = (p) => ({ path: '/query/json', type: 'application/x-www-form-urlencoded', body: new URLSearchParams({ parameters: JSON.stringify([p]), format_rows: 'false' }).toString() });
+  const asJson = (p) => ({ path: '/query', type: 'application/json', body: JSON.stringify({ parameters: [p] }) });
+  const listed = { id: pid, type: 'string/=', target, value: [id] }, single = { id: pid, type: 'category', target, value: id };
+  let d = null, said = '';
+  for (const t of [asForm(listed), asForm(single), asJson(listed), asJson(single)]) {   // reads only, so trying again is safe
+    try {
+      const r = await fetch(url + t.path, { method: 'POST', headers: { ...auth, 'Content-Type': t.type }, body: t.body });
+      const text = await r.text(); let j = null; try { j = JSON.parse(text); } catch { /* not JSON */ }
+      if (r.ok && j?.data?.rows && j.data.cols) j = j.data.rows.map((v) => Object.fromEntries(v.map((x, n) => [j.data.cols[n].name, x])));
+      if (r.ok && Array.isArray(j)) { d = j; break; }
+      said ||= `HTTP ${r.status} ${String(j?.error || j?.message || text).replace(/\s+/g, ' ').slice(0, 200)}`;
+    } catch { said ||= 'no answer'; }
+  }
+  if (!d) throw stop(`Metabase question ${LIVE_CARD}: ${said}`);
   const row = d[0] && Object.fromEntries(Object.entries(d[0]).map(([k, v]) => [camel(k), v]));
   if (!row || row.id !== id) throw stop('the card was not found');   // never act on another card's row
   if (!row.setId || !row.cardTypeId) throw stop('the card has no set or no card type');
