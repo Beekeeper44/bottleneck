@@ -5,6 +5,7 @@
 //
 // Env: SUPERTOKENS_CONNECTION_URI, SUPERTOKENS_API_KEY, ADMIN_SESSION_MFA_DONE=true
 //      (link the same shared variables Merge uses)
+//      METABASE_HOST, METABASE_API_KEY (for the live card lookup)
 
 const env = (k, d = '') => String(process.env[k] || d).trim().replace(/^["']|["']$/g, '');
 export const API = env('ADMIN_API_BASE', 'https://admin-api.arenaclub.com').replace(/\/+$/, '');
@@ -65,6 +66,7 @@ function token(force) {
 function reason(status, text) {
   let x = String(text || ''); const pre = x.match(/<pre>([\s\S]*?)<\/pre>/i); if (pre) x = pre[1];
   x = x.replace(/<[^>]+>/g, ' ').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/\s+/g, ' ').trim();
+  x = x.replace(/&nbsp;/g, ' ').replace(/\s+at [\w.<>]+ \(.*$/, '').replace(/\s+/g, ' ').trim();   // no stack trace
   const cut = x.lastIndexOf(' - ');
   return `HTTP ${status}${x ? ': ' + (cut > 0 ? x.slice(cut + 3) : x).slice(0, 220) : ''}`;
 }
@@ -85,11 +87,42 @@ async function read(kind, id) {
   if (!rec || rec.id !== id) throw new Error('Admin did not return that record.');
   return rec;
 }
-export const getCard = (id) => read('cards', id);
+
+// ---- the card's real set, card type, subset and parallel ----
+// GET /cards/{id} leaves these out. Merge takes them from the card's last review, but that can be
+// older than the card (moved to another set or parallel since), and approving with it would move
+// the card back. So they come from the live database, through this saved question.
+const LIVE_CARD = '51415';
+const IDS = ['setId', 'cardTypeId', 'subsetId', 'parallelId'];
+const TEXT = ['year', 'endYear', 'brand', 'searchBrand', 'setName', 'setNumber', 'subset', 'insert', 'parallelName', 'parallelNumber', 'parallelTotal',
+  'playerName', 'team', 'labelPlayerName', 'labelSetName', 'labelParallel', 'rarity', 'holo', 'promo', 'edition', 'isFullArt', 'isRookie', 'isRelic', 'language'];
+const FROM_LIVE = new Set([...IDS, ...TEXT]);
+const camel = (k) => k.toLowerCase().replace(/_([a-z0-9])/g, (_, c) => c.toUpperCase());
+async function liveRow(id) {
+  const stop = (why) => new Error(`Could not look up this card's set (${why}). Nothing was changed.`);
+  const host = env('METABASE_HOST').replace(/\/+$/, ''), key = env('METABASE_API_KEY');
+  if (!host || !key) throw stop('METABASE_HOST or METABASE_API_KEY is missing');
+  const parameters = JSON.stringify([{ type: 'category', target: ['variable', ['template-tag', 'card_id']], value: id }]);
+  let r, d;
+  try {
+    r = await fetch(`${host}/api/card/${LIVE_CARD}/query/json`, { method: 'POST',
+      headers: { 'x-api-key': key, 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams({ parameters, format_rows: 'false' }).toString() });
+    d = await r.json();
+  } catch { throw stop('Metabase did not answer'); }
+  if (!r.ok || !Array.isArray(d)) throw stop(`Metabase question ${LIVE_CARD}: ${String(d?.error || d?.message || 'HTTP ' + r.status).slice(0, 160)}`);
+  const row = d[0] && Object.fromEntries(Object.entries(d[0]).map(([k, v]) => [camel(k), v]));
+  if (!row || row.id !== id) throw stop('the card was not found');   // never act on another card's row
+  if (!row.setId || !row.cardTypeId) throw stop('the card has no set or no card type');
+  return row;
+}
+export async function getCard(id) {
+  const [card, live] = await Promise.all([read('cards', id), liveRow(id)]);
+  for (const k of IDS) if (live[k]) card[k] = live[k];
+  for (const k of TEXT) if (card[k] == null && live[k] != null) card[k] = live[k];
+  return card;
+}
 export const getCardType = (id) => read('card_types', id);
 export const getSet = (id) => read('sets', id);
-export const setIdOf = (c) => c.setId ?? c.gradingSetId;
-export const typeIdOf = (c) => c.cardTypeId ?? c.gradingCardTypeId;
 
 // ---- set / card type: admin's own edit form with only the sport changed ----
 const SET_FORM = ['brand', 'endYear', 'isVerified', 'labelName', 'name', 'note', 'searchBrand', 'setId', 'sport', 'url', 'year'];
@@ -122,11 +155,10 @@ async function stamp(cardId, taskId) {
   return { status: 'approved', kind: 'review', name: R.name, graderId: await graderId(), userId: R.userId, gradingTaskId: taskId, cardId,
     startedAt: new Date(now - 8000).toISOString(), finishedAt: new Date(now).toISOString(), duration: 8 };
 }
-const aliases = (c) => ({ setId: setIdOf(c), subsetId: c.subsetId ?? c.gradingSubsetId, parallelId: c.parallelId ?? c.gradingParallelId, cardTypeId: typeIdOf(c) });
 const NOT_FROM_GRADE = new Set(['id', 'createdAt', 'updatedAt', 'status', 'kind', 'name', 'graderId', 'userId', 'gradingTaskId', 'cardId', 'startedAt', 'finishedAt', 'duration',
   'isVerified', 'verificationDuration', 'notes', 'tags', 'overall', 'centering', 'corners', 'edges', 'surface']);
 function fillFromGrade(card, last) {
-  for (const [k, v] of Object.entries(last)) if (!NOT_FROM_GRADE.has(k) && card[k] == null && v != null) card[k] = v;
+  for (const [k, v] of Object.entries(last)) if (!NOT_FROM_GRADE.has(k) && !FROM_LIVE.has(k) && card[k] == null && v != null) card[k] = v;
 }
 
 // Columns of admin's card_type_grades table.
@@ -137,8 +169,8 @@ export async function approveCardType(card, taskHint, sport) {
   const task = (mine.find((t) => t.id === taskHint) || mine[0] || {}).id || taskHint;
   if (!task) throw new Error('This card has no card type task to approve.');
   const c = { ...card }; fillFromGrade(c, lastGrade(tasks.filter((t) => isKind(t, 'review'))));
-  const body = await stamp(card.id, task), alias = aliases(c);
-  for (const k of TYPE_GRADE) if (!(k in body)) { const v = c[k] !== undefined ? c[k] : alias[k]; if (v !== undefined) body[k] = v; }
+  const body = await stamp(card.id, task);
+  for (const k of TYPE_GRADE) if (!(k in body)) if (c[k] !== undefined) body[k] = c[k];
   body.side ??= 'none';
   Object.assign(body, { isSetVerified: true, isInsertVerified: true, isCardTypeVerified: true, isParallelVerified: true, sport });
   body.cardSetId = (await getCardType(body.cardTypeId)).cardSetId ?? null;
@@ -177,12 +209,12 @@ export async function publishAndApprove(card, sport) {
   for (const side of ['front', 'back']) if (s[`${side}SlabPictureUrl`]) links[`${side}SlabPictureUrl`] = links[`${side}V2SlabPictureUrl`] = asset(s[`${side}SlabPictureUrl`]);
   if (Object.keys(links).length) { try { await call('PATCH', `/cards/${id}`, links); } catch { /* the approval below carries the links too */ } }
 
-  const fixed = await stamp(id, reviews[0].id), alias = aliases(c), body = {};
-  for (const k of REVIEW_GRADE) body[k] = k in fixed ? fixed[k] : k in links ? links[k] : c[k] !== undefined ? c[k] : alias[k] !== undefined ? alias[k] : last[k] !== undefined ? last[k] : null;
+  const fixed = await stamp(id, reviews[0].id), body = {};
+  for (const k of REVIEW_GRADE) body[k] = k in fixed ? fixed[k] : k in links ? links[k] : c[k] !== undefined ? c[k] : last[k] !== undefined && !FROM_LIVE.has(k) ? last[k] : null;
   body.side ??= 'none'; body.sport = sport;
   approved(await call('POST', '/grades/review', body));
 
   let now;
-  for (const wait of [250, 1000, 2500, 4000]) { await new Promise((z) => setTimeout(z, wait)); now = await getCard(id); if (now.sport === sport) return now; }
+  for (const wait of [250, 1000, 2500, 4000]) { await new Promise((z) => setTimeout(z, wait)); now = await read('cards', id); if (now.sport === sport) return now; }
   throw new Error(`The review was approved, but the card still reads "${now?.sport}".`);
 }

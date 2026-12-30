@@ -36,6 +36,10 @@ The review approval saves the sport on the card. The app reads the card back and
 
 Both: the set goes first. If the card part fails, the set change stays and a retry only does the card.
 
+Admin's card record leaves out its set, card type, subset and parallel IDs. The app looks them up in the live
+database (Metabase question 51415) right before every write, never from the card's last review, which can be out of date.
+The Metabase API key needs access to that question, in the same collection as 51382. If the lookup fails, nothing is written.
+
 Each write first reads the live record and stops if it no longer matches the screen.
 Every attempt is saved in bn_fix_log with who, what and any error.
 Approvals show in admin as Alan Bailey, as they do from Merge.

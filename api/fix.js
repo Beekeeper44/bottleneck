@@ -21,7 +21,7 @@ const fail = (status, message) => Object.assign(new Error(message), { status });
 
 async function look(cardId) {
   const card = await admin.getCard(cardId);
-  const [set, type] = await Promise.all([admin.getSet(admin.setIdOf(card)), admin.getCardType(admin.typeIdOf(card))]);
+  const [set, type] = await Promise.all([admin.getSet(card.setId), admin.getCardType(card.cardTypeId)]);
   return { card, set, type };
 }
 
