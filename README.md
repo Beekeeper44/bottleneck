@@ -40,10 +40,13 @@ Grades are locked. Overall, centering, corners, edges, surface and auto are read
 sent back exactly as they were, and checked again after. If two sources disagree, nothing is written. If a grade
 changed, the fix is reported as failed.
 
+Slabs with the first label design (label version below 2) keep their existing pictures. They are not rebuilt.
+
 Both: the set goes first. If the card part fails, the set change stays and a retry only does the card.
 
 Admin's card record leaves out its set, card type, subset and parallel IDs. The app looks them up in the live
 database (Metabase question 51415) right before every write, never from the card's last review, which can be out of date.
+The filter ID in that question changes whenever it is saved in Metabase. The app reads it fresh each time.
 The Metabase API key needs access to that question, in the same collection as 51382. If the lookup fails, nothing is written.
 
 Each write first reads the live record and stops if it no longer matches the screen.
