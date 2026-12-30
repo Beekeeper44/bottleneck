@@ -3,14 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>BottleNeck</title>
+<title>PL BottleNeck</title>
+<link rel="icon" type="image/png" href="data:image/png;base64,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">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#0b0f14; --panel:#0f141b; --row:#121821; --row-hover:#17202b; --line:#1e2733;
-  --text:#e8edf2; --muted:#8a96a3; --dim:#5b6673;
+  --text:#e8edf2; --muted:#ffffff; --dim:#39FF14;
   --green:#39FF14; --green-ink:#0b0f14; --blue:#3fb8ff; --purple:#9b7bff; --amber:#f5a524; --pink:#ff4f8b;
   --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
   --sans:"Lato",-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
@@ -104,7 +105,10 @@ td.sportcell .ic{margin-left:2px;font-size:14px;line-height:1}
 .st.solid{background:var(--st);color:#12161c}
 .age{font:700 12px var(--mono)} .age small{font-size:9px;color:var(--dim);margin-left:1px}
 .age.warn{color:var(--amber)} .age.hot{color:var(--pink)}
-input[type=checkbox]{accent-color:var(--green);width:13px;height:13px;cursor:pointer}
+input[type=checkbox]{appearance:none;-webkit-appearance:none;display:block;width:28px;height:28px;margin:0 6px;border:2px solid var(--green);border-radius:8px;background:#0b0f14;cursor:pointer}
+input[type=checkbox]:hover{background:#17202b}
+input[type=checkbox]:checked{background:var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230b0f14' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 13l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/20px no-repeat}
+input[type=checkbox]:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .empty{padding:70px 20px;text-align:center;color:var(--muted);font:400 12px var(--mono);line-height:1.8}
 .empty b{display:block;color:var(--text);font:700 15px var(--sans);margin-bottom:6px}
 .selbar{font:400 11px var(--mono);color:var(--muted)}
@@ -117,6 +121,41 @@ input[type=checkbox]{accent-color:var(--green);width:13px;height:13px;cursor:poi
 .toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--green);color:var(--green-ink);font:700 11px var(--mono);padding:9px 16px;border-radius:999px;opacity:0;transition:opacity .2s;pointer-events:none}
 .toast.show{pointer-events:auto}
 .toast.show{opacity:1}
+
+.fxq{display:flex;flex-wrap:wrap;gap:10px;padding:0 0 18px}
+.fxq button{border:1.5px solid var(--green);background:transparent;color:#fff;border-radius:999px;padding:9px 18px;font:700 13px var(--sans);cursor:pointer}
+.fxq button.on{background:var(--green);color:#0b0f14}
+.fxb{border:1.5px solid var(--green);background:transparent;color:var(--green);border-radius:999px;padding:5px 14px;font:700 12px var(--sans);cursor:pointer}
+.fxb.pass{background:var(--green);color:#0b0f14}.fxb.pass:hover{background:#7dff63}.fxb.set{border-color:#F5A524;color:#F5A524}.fxb.check{border-color:#fff;color:#fff}
+.fxb:hover{background:#17202b}
+.fxm{position:fixed;inset:0;z-index:50;background:#000b;display:flex;align-items:center;justify-content:center;padding:18px}
+.fxm[hidden]{display:none}
+.fxc{width:100%;max-width:680px;max-height:92vh;overflow:auto;background:#0f141b;border:1.5px solid var(--green);border-radius:16px;padding:24px}
+.fxc h2{margin:0;font:900 24px var(--sans)}.fxc p{margin:6px 0 0;font-size:15px;line-height:1.45}
+.fxn{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}
+.fxn div{border-radius:10px;padding:11px 13px;background:var(--c);color:var(--t);font:700 16px var(--sans)}.fxn small{display:block;font:700 12px var(--sans);margin-bottom:3px}
+.fxo{display:block;border:1.5px solid #2a3542;border-radius:12px;padding:13px 15px;margin-top:10px;cursor:pointer;font-size:15px;line-height:1.4}
+.fxo:has(input:checked){border-color:var(--green);background:#12210f}
+.fxo b{font-size:16px}.fxo em{font:700 12px var(--sans);color:#0b0f14;background:var(--green);border-radius:99px;padding:2px 9px;margin-left:8px}
+.fxo input{margin-right:9px;accent-color:var(--green)}
+.fxs{margin:16px 0 0;padding:0;list-style:none;font-size:15px}.fxs li{padding:7px 0;border-top:1px solid #1e2733;display:flex;justify-content:space-between;gap:12px}.fxs span{color:var(--green);font-weight:700;white-space:nowrap}
+.fxa{display:flex;gap:10px;justify-content:flex-end;margin-top:20px}
+.fxa button{border-radius:999px;border:1.5px solid var(--green);background:transparent;color:#fff;padding:10px 20px;font:700 14px var(--sans);cursor:pointer}.fxa .go{background:var(--green);color:#0b0f14}.fxa button:disabled{opacity:.4;cursor:default}
+.pill{padding:12px 24px;font-size:14px;border-width:1.5px;border-radius:999px}
+.tz{padding:10px 20px;font-size:14px}
+.fxq{gap:12px}.fxq button{padding:13px 26px;font-size:16px}
+.fxb{padding:10px 20px;font-size:15px;margin-right:4px}
+.legend{gap:9px}.chip{padding:9px 18px;font-size:15px;border-radius:999px}.chip b{font-size:14px;opacity:1}
+.st{padding:9px 18px;font-size:14px;border-radius:999px;max-width:none}
+.restore{padding:10px 20px;font-size:14px;border-radius:999px}
+.fxa button{padding:13px 26px;font-size:16px}.fxo em{font-size:14px;padding:4px 13px}
+.toast{font-size:14px;padding:13px 22px}.toast button{font-size:14px;padding:7px 16px}
+.spill{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-width:138px;padding:11px 16px;border-radius:999px;background:var(--c);color:var(--t);font:700 16px var(--sans);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.22)}
+.f.actions .pill{white-space:nowrap;padding:10px 18px}td.set{white-space:normal!important;min-width:190px}
+.selbar,.stamp{font-size:14px}
+td.sportcell,tbody td{font-size:14px}tbody td{padding:10px 6px}td.player{white-space:normal;min-width:140px}td.player+td{white-space:normal;min-width:130px}thead th,thead th.sorted{padding:14px 6px 8px;font:700 16px var(--sans);letter-spacing:.2px;color:#fff}thead th .arr{font-size:13px;margin-left:5px}
+.hq{flex:0 1 380px;padding:12px 20px;font:400 16px var(--sans);color:#fff;background:#0f141b;border:1.5px solid var(--green);border-radius:999px}.hq::placeholder{color:var(--green)}.htab td{padding:10px 8px}.htab .player a{color:#fff}.fxq button:disabled{opacity:.4;cursor:default}td.set{color:#fff!important}.pill:hover:not(:disabled),.pill:focus-visible:not(:disabled),.fxq button:hover:not(:disabled),.tz:hover,.restore:hover,.fxb:hover,.fxa button:hover:not(:disabled){background:var(--green)!important;border-color:var(--green)!important;color:#0b0f14!important}.pill:hover:not(:disabled) .spin{color:#0b0f14}.pill:disabled{cursor:default}button.chip{border:0;cursor:pointer}button.chip:hover,button.chip:focus-visible{outline:2.5px solid var(--green);outline-offset:2px}button.chip.on{outline:3px solid #fff;outline-offset:2px}button.chip.dimmed{opacity:.55}.pickbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:14px 0 6px}.pickbar b{font:700 16px var(--sans);color:#fff;margin-right:4px}.pickbar .selbar{color:var(--green)}button.spill{border:0;cursor:pointer}button.spill:hover,button.spill:focus-visible{outline:2.5px solid var(--green);outline-offset:2px}.fxc{max-width:760px}.fxg{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}.fxp span{display:block;font:700 15px var(--sans);color:var(--green);margin-bottom:7px}.fxp select{width:100%;height:auto;padding:14px 16px;font:700 18px var(--sans);border:2px solid rgba(255,255,255,.3);border-radius:14px;background:var(--c);color:var(--t);cursor:pointer}.fxp select:disabled{cursor:default}.fxp select option{background:#0f141b;color:#fff}.fxp select:focus-visible{outline:2.5px solid var(--green);outline-offset:2px}.fxw{color:#FFC24D!important;font-weight:700}@media(max-width:560px){.fxg{grid-template-columns:1fr}.fxa{flex-wrap:wrap}}#acctbtn+.tz{margin-left:0}.g{color:var(--green)}.fxc a{color:var(--green)}.fxo.off{opacity:.45;cursor:default}.fxe{color:#FF8A8A!important;font-weight:700}.fxs li>div{min-width:0}
+@media(max-width:560px){.fxn{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -124,7 +163,7 @@ input[type=checkbox]{accent-color:var(--green);width:13px;height:13px;cursor:poi
 <header>
   <img class="logo" alt="Precision Labeling" src="data:image/png;base64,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">
   <div class="title">
-    <h1><span class="g">B</span>ottle<span class="g">N</span>eck</h1>
+    <h1>PL <span class="g">B</span>ottle<span class="g">N</span>eck</h1>
     <p id="subtitle">Precision Labeling · card data queues · set vs card sport mismatches</p>
   </div>
   <button class="tz" id="tz" type="button"><span id="tzFlag">🇺🇸</span><span id="tzLabel">PACIFIC</span></button>
@@ -142,13 +181,14 @@ input[type=checkbox]{accent-color:var(--green);width:13px;height:13px;cursor:poi
   <section id="view"></section>
 </main>
 <div class="toast" id="toast"></div>
+<div class="fxm" id="fxm" hidden><div class="fxc" id="fxc" role="dialog" aria-modal="true" aria-labelledby="fxh"></div></div>
 
 <script>
 /* ---------- config ---------- */
 // Set questionId to the saved Metabase question for each tab. The page calls /api/metabase?q=<id>
 // (Vercel function using METABASE_HOST + METABASE_API_KEY). With no id, the tab shows sample data.
 const SECTIONS = [
-  { id:'mismatch', name:'Mis-match Set',      questionId:6351 },
+  { id:'mismatch', name:'Mis-match Set',      questionId:51382 },
   { id:'pending',  name:'Pending Data Issue', questionId:6310 },
   { id:'support',  name:'Customer Support',   questionId:7527 },
   // Hidden for now — re-add to show the tabs again:
@@ -187,7 +227,8 @@ const SPORTS = {
   star_trek:         { c:'#FFD6A5', i:'🖖' },
   metazoo:           { c:'#E9EDC9', i:'🦄' },
   media:             { c:'#FF70A6', i:'🎬' },
-  other:             { c:'#FFFFFF', i:'❔' },
+  riftbound:         { c:'#E8622C', i:'🌀', t:'#fff' },
+  other:             { c:'#FFFFFF', i:'❓' },
 };
 const SPORT_ALIASES = [ [/^dragon_ball/,'dragon_ball'], [/^yu.?gi.?oh/,'yugioh'], [/^garbage_pa/,'garbage_pail_kids'], [/^multi.?sport/,'multi_sport'], [/^star_?wars/,'star_wars'], [/^one_?piece/,'one_piece'], [/^magic/,'magic'], [/^pok[eé]mon/,'pokemon'] ];
 function sportKey(s){ const k=String(s||'').toLowerCase().trim().replace(/[\s-]+/g,'_'); if(SPORTS[k]) return k; for(const [re,v] of SPORT_ALIASES) if(re.test(k)) return v; return null; }
@@ -242,6 +283,7 @@ const nice = s => String(s||'').replace(/_/g,' ');
 
 /* ---------- data ---------- */
 async function load(sectionId){
+  if(sectionId==='history') return loadHistory();
   const sec = SECTIONS.find(s=>s.id===sectionId);
   if(!sec || !sec.questionId) return;
   if(!state.rows[sectionId].length) state.status[sectionId]='loading';
@@ -262,26 +304,24 @@ async function load(sectionId){
 }
 async function refresh(){
   $('#spin').classList.add('go');
-  await Promise.all([...SECTIONS.map(s=>load(s.id)), loadClicked()]);
+  await Promise.all([...SECTIONS.map(s=>load(s.id)), loadClicked(), state.section==='history'?loadHistory():0]);
   state.loadedAt = new Date();
   setTimeout(()=>{ $('#spin').classList.remove('go'); render(); },350);
 }
 
 /* ---------- clicked cards (hide once opened) ---------- */
-const LS_KEY='pl_mismatch_clicked';
-function lsGet(){ try{ return JSON.parse(localStorage.getItem(LS_KEY)||'[]'); }catch(e){ return []; } }
-function lsSet(){ try{ localStorage.setItem(LS_KEY,JSON.stringify([...state.clicked])); }catch(e){} }
 async function loadClicked(){
   try{
     const r=await fetch('/api/clicked'); if(!r.ok) throw 0;
-    const d=await r.json(); state.clicked=new Set((d.keys||[]).map(String)); state.clickStore='shared';
-  }catch(e){ state.clicked=new Set(lsGet()); state.clickStore='local'; }
+    const d=await r.json(); state.clicked=new Set([...(d.keys||[]),...(d.pass||[])].map(String)); (d.fixed||[]).forEach(f=>FIXED.set(f.key,f.to)); state.clickStore='shared';
+  }catch(e){ if(state.clickStore!=='shared') toast("Couldn't load what the team already passed. Refresh to try again."); }
 }
+// Saved for the whole team. If the save fails the row comes back, so nobody thinks it was handled.
 async function markClicked(key,on=true){
-  on?state.clicked.add(key):state.clicked.delete(key); state.selected.delete(key); lsSet();
-  if(state.clickStore!=='shared') return;
-  try{ await fetch('/api/clicked',{method:on?'POST':'DELETE',headers:{'Content-Type':'application/json'},body:JSON.stringify({root_key:key,section:'mismatch'})}); }
-  catch(e){ toast("Couldn't save — it may reappear on refresh"); }
+  const set=v=>{ v?state.clicked.add(key):state.clicked.delete(key); state.selected.delete(key); render(); };
+  set(on);
+  try{ const r=await fetch('/api/clicked',{method:on?'POST':'DELETE',headers:{'Content-Type':'application/json'},body:JSON.stringify({root_key:key,info:infoOf(state.rows.mismatch.find(x=>x.root_key===key)||{})})}); if(!r.ok) throw 0; return true; }
+  catch(e){ set(!on); toast("Couldn't save that. Try again."); return false; }
 }
 function undoToast(key,name){
   const t=$('#toast'); t.innerHTML=`Opened ${esc(name)} — removed from list <button type="button" id="undo" data-key="${esc(key)}">Undo</button>`;
@@ -292,7 +332,15 @@ function undoToast(key,name){
 function todayISO(){ return new Intl.DateTimeFormat('en-CA',{timeZone:state.tz}).format(new Date()); }
 function daysSince(iso){ if(!iso) return null; return Math.round((new Date(todayISO())-new Date(iso))/864e5); }
 function fmtDate(iso){ if(!iso) return '—'; const [y,m,d]=iso.split('-').map(Number); return new Date(y,m-1,d).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}); }
-function sportCell(s){ const o=sportOf(s); return `<td class="sportcell" style="--c:${o.c};--t:${ink(o)}">${esc(nice(s))} <span class="ic" aria-hidden="true">${o.i}</span></td>`; }
+function sportCell(s){ const o=sportOf(s); return `<td><span class="spill" style="--c:${o.c};--t:${ink(o)}">${esc(nice(s))} <span aria-hidden="true">${o.i}</span></span></td>`; }
+// The sport pills on Mis-match Set are buttons: they open the fix pop-up on that sport.
+function pickCell(r,id){ const s=id==='fxSet'?r.set_sport:r.card_sport, o=sportOf(s); return `<td><button type="button" class="spill" data-pick="${id}" data-row="${esc(r.root_key)}" style="--c:${o.c};--t:${ink(o)}" aria-label="Change ${id==='fxSet'?'set':'card'} sport, now ${esc(nice(s))}" ${state.showClicked?'disabled':''}>${esc(nice(s))} <span aria-hidden="true">${o.i}</span></button></td>`; }
+// One pill per set sport. Click to show only those sets, click again to show all.
+function setPills(){ const cur=state.f.set_sport; state.f.set_sport=''; const rows=filtered(); state.f.set_sport=cur;
+  return uniq(state.rows.mismatch,'set_sport').sort(bySport).map(s=>{ const o=sportOf(s), n=rows.filter(r=>r.set_sport===s).length;
+    return `<button type="button" class="chip ${cur===s?'on':cur?'dimmed':''}" data-setsport="${esc(s)}" aria-pressed="${cur===s}" style="--c:${o.c};--t:${ink(o)}">${esc(nice(s))} <span aria-hidden="true">${o.i}</span><b>${n}</b></button>`; }).join(''); }
+function pickBar(rows){ const left=rows.filter(r=>!state.selected.has(r.root_key)).length;
+  return `<div class="pickbar"><b>Select next</b>${[1,10,100,200].map(n=>`<button type="button" class="pill" data-next="${n}" ${left?'':'disabled'}>${n}</button>`).join('')}<button type="button" class="pill" data-next="all" ${left?'':'disabled'}>All shown (${rows.length})</button><button type="button" class="pill" id="pickClear" ${state.selected.size?'':'disabled'}>✕ Clear selection</button><span class="selbar">Hold Shift and click to select a range</span></div>`; }
 function uniq(rows,k){ return [...new Set(rows.map(r=>r[k]).filter(Boolean))].sort((a,b)=>String(a).localeCompare(String(b))); }
 function toast(msg){ const t=$('#toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(toast.t); toast.t=setTimeout(()=>t.classList.remove('show'),msg.length>60?7000:2200); }
 
@@ -300,6 +348,7 @@ function filtered(){
   const f=state.f, has=(v,q)=>String(v||'').toLowerCase().includes(q.toLowerCase());
   let rows = state.rows.mismatch.filter(r=>
     (state.showClicked ? state.clicked.has(r.root_key) : !state.clicked.has(r.root_key)) &&
+    (!FXQ || fxOf(r).k===FXQ) &&
     (!f.set_sport || r.set_sport===f.set_sport) &&
     (!f.card_sport|| r.card_sport===f.card_sport) &&
     (!f.player    || has(r.player_name,f.player)) &&
@@ -321,15 +370,17 @@ function filtered(){
 /* ---------- render ---------- */
 function currentRows(){ return state.section==='pending' ? filteredPending() : state.section==='support' ? filteredSupport() : filtered(); }
 function renderTabs(){
+  dropFixed();
   $('#sections').innerHTML = SECTIONS.map(s=>{
     const n = state.rows[s.id].filter(r=>!state.clicked.has(r.root_key)).length;
     return `<button role="tab" aria-selected="${s.id===state.section}" data-sec="${s.id}">${esc(s.name)}<span class="ct">${n||''}</span></button>`;
-  }).join('');
+  }).join('')+`<button role="tab" aria-selected="${state.section==='history'}" data-sec="history">History</button>`;
 }
 function render(){
   renderTabs();
   const time = new Intl.DateTimeFormat('en-US',{timeZone:state.tz,hour:'numeric',minute:'2-digit'}).format(state.loadedAt);
   $('#stamp').textContent = `updated ${time} ${state.tz.includes('Manila')?'PHT':'PT'}`;
+  if(state.section==='history'){ renderHistory(); return; }
   const st=state.status[state.section], sec=SECTIONS.find(s=>s.id===state.section);
   if(!state.rows[state.section].length && st && st!=='ok'){
     $('#view').innerHTML = st==='loading'
@@ -396,7 +447,7 @@ function renderPending(){
     <button class="pill" id="copyUrls" type="button" ${sel.length?'':'disabled'}>Copy URLs</button>
     <button class="pill" id="csv" type="button" ${rows.length?'':'disabled'}>Export CSV</button>
     <button class="pill ${state.showClicked?'on':''}" id="showClicked" type="button">${state.showClicked?'Back to open cards':'Opened ('+clickedTotal+')'}</button>
-    <span class="selbar">${state.clickStore==='shared'?'● shared with team':'○ this browser only'}</span>
+    <span class="selbar">${state.clickStore==='shared'?'● shared with team':'○ not connected'}</span>
   </div>
 
   <div class="tablewrap">
@@ -474,7 +525,7 @@ function renderSupport(){
     <button class="pill" id="copyUrls" type="button" ${sel.length?'':'disabled'}>Copy URLs</button>
     <button class="pill" id="csv" type="button" ${rows.length?'':'disabled'}>Export CSV</button>
     <button class="pill ${state.showClicked?'on':''}" id="showClicked" type="button">${state.showClicked?'Back to open orders':'Opened ('+clickedTotal+')'}</button>
-    <span class="selbar">${state.clickStore==='shared'?'● shared with team':'○ this browser only'}</span>
+    <span class="selbar">${state.clickStore==='shared'?'● shared with team':'○ not connected'}</span>
   </div>
 
   <div class="tablewrap">
@@ -520,7 +571,7 @@ function renderMismatch(){
   const top=Object.entries(pairs).sort((a,b)=>b[1]-a[1])[0];
   const today=todayISO(); const todayCt=rows.filter(r=>r.verified_date===today).length;
   const sel=[...state.selected].filter(id=>rows.some(r=>r.root_key===id));
-  const cols=[['','nosort'],['url','nosort'],['set_sport','Set sport'],['card_sport','Card sport'],['player_name','Player'],['grader_name','Grader'],['verified_date','Verified'],['age','Age'],['source','Source'],['card_status','Status'],['set_name','Set name']];
+  const cols=[['','nosort'],['url','nosort'],['fix','Fix'],['set_sport','Set sport'],['card_sport','Card sport'],['set_name','Set name'],['player_name','Player'],['grader_name','Grader'],['verified_date','Verified'],['age','Age'],['source','Source'],['card_status','Status']];
 
   $('#view').innerHTML = `
   <div class="filters">
@@ -536,12 +587,11 @@ function renderMismatch(){
     <div class="f actions"><button class="pill" id="clear" type="button">Clear filters</button></div>
   </div>
 
-  <div class="legend">${[...new Set(all.flatMap(r=>[r.set_sport,r.card_sport]).map(sportKey).filter(Boolean))].sort(bySport).map(k=>{
-      const o=SPORTS[k], n=rows.filter(r=>sportKey(r.set_sport)===k||sportKey(r.card_sport)===k).length;
-      return `<span class="chip" style="--c:${o.c};--t:${ink(o)}">${esc(nice(k))} <span aria-hidden="true">${o.i}</span><b>${n}</b></span>`;}).join('')}</div>
+  ${fxPills()}
+  <div class="legend" role="group" aria-label="Show one set sport">${setPills()}</div>
 
   <div class="kpis">
-    <div class="k"><div class="l">${state.showClicked?'Opened':'Open mismatches'}</div><div class="v">${rows.length.toLocaleString()}</div><div class="s">${state.showClicked?'already opened':(rows.length===openTotal?'open':'of '+openTotal.toLocaleString()+' open · filtered')}</div></div>
+    <div class="k"><div class="l">${state.showClicked?'Passed':'Open mismatches'}</div><div class="v">${rows.length.toLocaleString()}</div><div class="s">${state.showClicked?'no fix needed':(rows.length===openTotal?'open':'of '+openTotal.toLocaleString()+' open · filtered')}</div></div>
     <div class="k"><div class="l">Verified today</div><div class="v">${todayCt}</div><div class="s">${fmtDate(today)}</div></div>
     <div class="k"><div class="l">Repack / Non-repack</div><div class="v"><span style="color:var(--green)">${repack}</span> <span class="dim">/</span> <span style="color:var(--muted)">${rows.length-repack}</span></div><div class="s">cards</div></div>
     <div class="k"><div class="l">Top pair</div><div class="v small">${top?esc(top[0]):'—'}</div><div class="s">${top?top[1]+' cards':'no cards'}</div></div>
@@ -549,17 +599,20 @@ function renderMismatch(){
 
   <div class="bar" style="border:0;padding:14px 0 0">
     <span class="selbar">${sel.length} selected</span>
+    <button class="pill" id="passSel" type="button" ${sel.length&&!state.showClicked?"":"disabled"}>Pass selected</button>
+    ${isAdmin()?`<button class="pill" id="fixSel" type="button" ${sel.length&&!state.showClicked?"":"disabled"}>Fix selected</button>`:""}
     <button class="pill" id="copyUrls" type="button" ${sel.length?'':'disabled'}>Copy URLs</button>
     <button class="pill" id="csv" type="button" ${rows.length?'':'disabled'}>Export CSV</button>
-    <button class="pill ${state.showClicked?'on':''}" id="showClicked" type="button">${state.showClicked?'Back to open cards':'Opened ('+clickedTotal+')'}</button>
-    <span class="selbar" title="${state.clickStore==='shared'?'Saved for everyone':'Saved in this browser only'}">${state.clickStore==='shared'?'● shared with team':'○ this browser only'}</span>
+    <button class="pill ${state.showClicked?'on':''}" id="showClicked" type="button">${state.showClicked?'Back to open cards':'Passed ('+clickedTotal+')'}</button>
+    <span class="selbar" title="${state.clickStore==='shared'?'Saved for everyone':'The shared list did not load'}">${state.clickStore==='shared'?'● shared with team':'○ not connected'}</span>
   </div>
 
+  ${pickBar(rows)}
   <div class="tablewrap">
   ${rows.length?`<table>
     <thead><tr>${cols.map(([k,l])=>{
       if(k==='') return `<th class="nosort"><input type="checkbox" id="selAll" aria-label="Select all" ${sel.length&&sel.length===rows.length?'checked':''}></th>`;
-      if(k==='url') return `<th class="nosort">URL</th>`;
+      if(k==='url') return `<th class="nosort">URL</th>`; if(k==='fix') return `<th class="nosort">Fix</th>`;
       const on=state.sort.key===k; return `<th data-sort="${k}" class="${on?'sorted':''}">${l}<span class="arr">${on?(state.sort.dir==='asc'?'▲':'▼'):'↕'}</span></th>`;
     }).join('')}</tr></thead>
     <tbody>${rows.map(r=>{
@@ -569,15 +622,16 @@ function renderMismatch(){
         <td class="link">${state.showClicked
           ? `<button type="button" class="restore" data-restore="${esc(r.root_key)}">Put back</button>`
           : `<a href="${esc(r.url)}" target="_blank" rel="noopener" data-open="${esc(r.root_key)}" data-name="${esc(r.player_name)}">Click Me</a>`}</td>
-        ${sportCell(r.set_sport)}
-        ${sportCell(r.card_sport)}
+        <td>${state.showClicked?'Passed':''}<span ${state.showClicked?'hidden':''} style="white-space:nowrap"><button type="button" class="fxb pass" data-pass="${esc(r.root_key)}">Pass</button> <button type="button" class="fxb ${fxOf(r).k}" data-fix="${esc(r.root_key)}">${isAdmin()?{card:'Fix card',set:'Fix set',check:'Review'}[fxOf(r).k]:'Details'}</button></span></td>
+        ${pickCell(r,"fxSet")}
+        ${pickCell(r,"fxCard")}
+        <td class="set" title="${esc(r.set_name)}">${esc(r.set_name)}</td>
         <td class="player">${esc(r.player_name)}</td>
         <td>${esc(r.grader_name||'—')}</td>
         <td class="num">${fmtDate(r.verified_date)}</td>
         <td><span class="age ${d>=30?'hot':d>=7?'warn':''}">${d??'—'}<small>d</small></span></td>
         <td><span class="src ${r.source==='repack'?'repack':''}">${esc(r.source)}</span></td>
         <td><span class="st${so.solid?' solid':''}" title="${esc(titleCase(r.card_status))}">${esc(titleCase(r.card_status))}</span></td>
-        <td class="set" title="${esc(r.set_name)}">${esc(r.set_name)}</td>
       </tr>`;}).join('')}</tbody>
   </table>`:`<div class="empty"><b>No cards match these filters</b>Clear a filter or widen the verified date range.</div>`}
   </div>`;
@@ -586,7 +640,7 @@ function renderMismatch(){
 /* ---------- events ---------- */
 document.addEventListener('click',e=>{
   const a=e.target.closest('a[data-open]');
-  if(a){ e.preventDefault(); window.open(a.href,'_blank','noopener'); const k=a.dataset.open; markClicked(k); render(); undoToast(k,a.dataset.name||'card'); return; }
+  if(a){ e.preventDefault(); window.open(a.href,'_blank','noopener'); const k=a.dataset.open; if(state.section==='mismatch') return; markClicked(k); render(); undoToast(k,a.dataset.name||'card'); return; }
   const u=e.target.closest('#undo');
   if(u){ markClicked(u.dataset.key,false); $('#toast').classList.remove('show'); render(); return; }
   const rb=e.target.closest('[data-restore]');
@@ -604,13 +658,25 @@ document.addEventListener('click',e=>{
   else if(t.id==='refreshBtn'||t.id==='refreshBtn2'){ refresh(); }
   else if(t.id==='enterBtn'){ refresh(); }
 });
+let lastBox='', shiftDown=false;
+document.addEventListener('mousedown',e=>{ if(e.shiftKey&&e.target.closest('input[data-id]')) e.preventDefault(); });   // no text highlight
+document.addEventListener('click',e=>{ const t=e.target;
+  if(t.matches('input[data-id]')){ shiftDown=e.shiftKey; return; }
+  const n=t.closest('[data-next]'); if(n){ const left=currentRows().filter(r=>!state.selected.has(r.root_key)); left.slice(0,n.dataset.next==='all'?left.length:Number(n.dataset.next)).forEach(r=>state.selected.add(r.root_key)); render(); return; }
+  if(t.id==='pickClear'){ state.selected.clear(); lastBox=''; render(); return; }
+  const p=t.closest('[data-setsport]'); if(p){ const s=p.dataset.setsport; state.f.set_sport=state.f.set_sport===s?'':s; state.selected.clear(); lastBox=''; render(); }
+},true);
 document.addEventListener('change',e=>{
   const t=e.target;
   if(t.id==='selAll'){ currentRows().forEach(r=>t.checked?state.selected.add(r.root_key):state.selected.delete(r.root_key)); render(); return; }
-  if(t.dataset.id){ t.checked?state.selected.add(t.dataset.id):state.selected.delete(t.dataset.id); render(); return; }
+  if(t.dataset.id){
+    // Shift-click: everything between the last box clicked and this one gets the same tick.
+    const ids=currentRows().map(r=>r.root_key), to=ids.indexOf(t.dataset.id), from=shiftDown?ids.indexOf(lastBox):-1;
+    (from<0?[t.dataset.id]:ids.slice(Math.min(from,to),Math.max(from,to)+1)).forEach(k=>t.checked?state.selected.add(k):state.selected.delete(k));
+    lastBox=t.dataset.id; shiftDown=false; render(); return; }
   if(t.dataset.f && t.tagName!=='INPUT' || t.type==='date'){ state.f[t.dataset.f]=t.value; render(); }
 });
-document.addEventListener('auxclick',e=>{ const a=e.target.closest('a[data-open]'); if(a&&e.button===1){ markClicked(a.dataset.open); setTimeout(render,0); } });
+document.addEventListener('auxclick',e=>{ const a=e.target.closest('a[data-open]'); if(a&&e.button===1&&state.section!=='mismatch'){ markClicked(a.dataset.open); setTimeout(render,0); } });
 let deb;
 document.addEventListener('input',e=>{
   const t=e.target; if(!t.dataset.f||t.tagName!=='INPUT'||t.type==='date') return;
@@ -619,14 +685,471 @@ document.addEventListener('input',e=>{
 function exportCsv(){
   const pend=state.section==='pending', sup=state.section==='support', rows=currentRows(),
     keys=sup?['url','order_number','status','full_name','raw','graded','total_cards','bins','pending_scan_cards']:pend?['card_url','card_status','ac8_number','cert_number','set_name','player_name','set_number','grade']
-             :['url','set_sport','card_sport','player_name','grader_name','verified_date','source','card_status','set_name','root_key'];
+             :['url','set_sport','card_sport','player_name','grader_name','verified_date','source','card_status','set_name','ac_number','card_type_sport','root_key'];
   const q=v=>`"${String(v??'').replace(/"/g,'""')}"`;
   const csv=[keys.join(','),...rows.map(r=>keys.map(k=>q(r[k])).join(','))].join('\n');
   const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'})); a.download=`${sup?'customer-support':pend?'pending-data-issue':'mismatch-set'}-${todayISO()}.csv`; a.click();
 }
 
-state.clicked=new Set(lsGet()); SECTIONS.forEach(s=>state.status[s.id]='loading'); render();
-Promise.all([...SECTIONS.map(s=>load(s.id)),loadClicked()]).then(()=>{ state.loadedAt=new Date(); render(); });
+
+/* ---------- fix or pass a mismatch ---------- */
+let ME=null, FXQ='', fxRow=null, fxSet='', fxCard='', fxBusy=false, fxDone=-1, fxErr='', fxLive='', fxBulk=null;
+const FIXED=new Map();   // sports changed in the last 24 hours; Metabase takes a while to catch up
+const PICK=['baseball','basketball','football','pokemon','one_piece','riftbound','multi_sport','boxing','combat','dc','digimon','disney','dragon_ball','game_of_thrones','garbage_pail_kids','golf','hockey','magic','marvel','media','metazoo','olympics','racing','soccer','star_trek','star_wars','tennis','volleyball','wrestling','yugioh','other'];
+const isAdmin=()=>!!ME&&ME.role==='admin';
+const rawId=r=>r.root_key.replace(/^mm-/,'');
+// Which side is probably wrong:
+//   card  - the card type already matches the set, so only this card is off (or the set is Riftbound)
+//   set   - the set really holds several sports
+//   check - the data can't say
+function fxOf(r){
+  if(r._fx) return r._fx;
+  const mix=String(r.set_mix||'').split(' ').filter(Boolean).map(a=>{ const i=a.lastIndexOf(':'); return [a.slice(0,i),Number(a.slice(i+1))]; });
+  const n=Number(r.set_cards)||0, ss=norm(r.set_sport), type=norm(r.card_type_sport)!==ss;
+  const share=((mix.find(m=>m[0]===ss)||[])[1]||0)/(n||1), others=mix.filter(m=>m[0]!=='none'&&m[0]!==ss).length;
+  let k='check';
+  if(ss==='disney'||/do not slab|garbage/i.test(r.set_name||'')||!r.card_type_id) k='check';
+  else if(!type||ss==='riftbound') k='card';
+  else if(others>=2&&share<.9&&n>=5) k='set';
+  return r._fx={k,type,mix,n};
+}
+// What the suggested fix would leave the set and the card as.
+const suggest=r=>{ const k=fxOf(r).k; return {set:k==='set'?'multi_sport':r.set_sport, card:k==='card'?r.set_sport:r.card_sport}; };
+const matched=(set,card)=>norm(set)===norm(card)||['multi_sport','other'].includes(norm(set));
+function fxPills(){ const open=state.rows.mismatch.filter(r=>!state.clicked.has(r.root_key)), n=k=>open.filter(r=>!k||fxOf(r).k===k).length;
+  return `<div class="fxq">${[['','All'],['card','Card is wrong'],['set','Set should be multi-sport'],['check','Check by hand']].map(([k,l])=>`<button type="button" data-fxq="${k}" class="${FXQ===k?'on':''}">${l} (${n(k)})</button>`).join('')}</div>`; }
+function dropFixed(){ state.rows.mismatch=state.rows.mismatch.filter(r=>{
+  const s=FIXED.get('set-'+r.set_id), c=FIXED.get(r.root_key);
+  if(s&&s!==r.set_sport){ r.set_sport=s; r._fx=null; }
+  if(c&&c!==r.card_sport){ r.card_sport=r.card_type_sport=c; r._fx=null; }
+  return !((s||c)&&matched(r.set_sport,r.card_sport)); }); }
+
+const infoOf=r=>({player:r.player_name,set:r.set_name,ac:r.ac_number,url:r.url});
+async function fxCall(body){
+  let r; try{ r=await fetch('/api/fix',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}); }
+  catch(e){ throw new Error('Lost the connection. Refresh, then check this card in admin before trying again.'); }
+  const d=await r.json().catch(()=>({}));
+  if(!r.ok) throw new Error(d.error||'HTTP '+r.status+'. Refresh, then check this card in admin before trying again.');
+  return d;
+}
+const CARD_STEPS=['card_type','approve','finish'];
+// Set first, then the card. Each part is kept as soon as admin confirms it, so a retry only does what is left.
+async function fxRun(r,set,card,step){
+  if(r.set_sport!==set){ step('set'); await fxCall({step:'set',setId:r.set_id,from:r.set_sport,to:set,info:infoOf(r)}); FIXED.set('set-'+r.set_id,set); r.set_sport=set; }
+  if(r.card_sport!==card){
+    for(const s of CARD_STEPS){ step(s); await fxCall({step:s,cardId:rawId(r),from:r.card_sport,to:card,set,task:r.card_type_task_id,info:infoOf(r)}); if(s==='card_type') r.card_type_sport=card; }
+    FIXED.set(r.root_key,card); r.card_sport=card;
+  }
+  step('done');
+}
+
+/* one card */
+const sportSelect=(id,label,cur,val,off,extra='')=>{ const o=sportOf(PICK.includes(val)?val:cur), list=PICK.includes(cur)||!cur?PICK:[cur,...PICK];
+  return `<label class="fxp" style="--c:${o.c};--t:${ink(o)}"><span>${label}</span><select id="${id}" ${off?'disabled':''}>${extra}${list.map(s=>`<option value="${esc(s)}" ${s===val?'selected':''}>${esc(nice(s))} ${sportOf(s).i}${s===cur?' (now)':''}</option>`).join('')}</select></label>`; };
+function fxSteps(){ const r=fxRow,out=[];
+  if(fxSet!==r.set_sport) out.push(['set','Change set from '+nice(r.set_sport)+' to '+nice(fxSet),'change']);
+  if(fxCard!==r.card_sport) out.push(['card_type',r.card_type_sport===fxCard?'Card type is already '+nice(fxCard):'Change card type from '+nice(r.card_type_sport||'none')+' to '+nice(fxCard),r.card_type_sport===fxCard?'skip':'change'],['approve','Approve card type','approve'],['finish','Rebuild images, approve review and confirm the card reads '+nice(fxCard),'publish']);
+  return out; }
+let fxPlan=[];
+function fxDraw(){ const r=fxRow,x=fxOf(r),off=fxBusy||!isAdmin();
+  if(!fxBusy) fxPlan=fxSteps();
+  const setNew=fxSet!==r.set_sport, cardNew=fxCard!==r.card_sport, ok=matched(fxSet,fxCard), at=fxPlan.findIndex(s=>s[0]===fxDone);
+  const why=x.k==='card'?'Suggested: change the card. '+(x.type?'The card type and the card still have the old sport.':'The set and card type agree, only this card is off.')
+    :x.k==='set'?'Suggested: change the set to multi sport. It has several sports in it.':"No suggestion. The data can't say which side is wrong, so look at the card first.";
+  const wrong=setNew&&!matched(fxSet,'')?x.mix.filter(m=>m[0]!=='none'&&m[0]!==norm(fxSet)).reduce((a,m)=>a+m[1],0):0;
+  $('#fxc').innerHTML=`<h2 id="fxh">${esc(r.player_name)}</h2><p>${esc(r.set_name)} · 8AC ${esc(r.ac_number)} · <a href="${esc(r.url)}" target="_blank" rel="noopener">Open in admin</a></p>
+  <div class="fxg">${sportSelect('fxSet','Set sport',r.set_sport,fxSet,off)}${sportSelect('fxCard','Card sport',r.card_sport,fxCard,off)}</div>
+  ${isAdmin()?'':'<p><b class="g">Only admins can change the set or card. You can pass it.</b></p>'}
+  <p>${why}</p><p><b class="g">Cards in this set:</b> ${x.mix.slice(0,5).map(m=>esc(nice(m[0]))+' '+m[1].toLocaleString()).join(', ')}</p>
+  ${isAdmin()?`<p><b class="g">Admin right now:</b> ${esc(fxLive)}</p>`:''}
+  ${wrong&&!fxBusy?`<p class="fxw">This changes the whole set. ${wrong.toLocaleString()} card${wrong===1?' in it has':'s in it have'} another sport and won't match ${esc(nice(fxSet))}.</p>`:''}
+  ${cardNew&&r.card_type_sport!==fxCard&&!fxBusy?'<p class="fxw">The card type changes too. Every copy of this card uses it.</p>':''}
+  ${fxPlan.length?`<ul class="fxs">${fxPlan.map((s,i)=>`<li>${i+1}. ${esc(s[1])}<span>${fxBusy&&at>i?'✓ done':fxBusy&&at===i?'working…':s[2]}</span></li>`).join('')}</ul>
+  ${ok||fxBusy?'':'<p class="fxw">The set and card still won\'t match, so this stays on the list.</p>'}`:isAdmin()?'<p class="g"><b>Pick a new set sport, card sport, or both.</b></p>':''}
+  ${fxErr?`<p class="fxe" role="alert">${esc(fxErr)}</p>`:''}
+  <div class="fxa"><button type="button" id="fxx" ${fxBusy?'disabled':''}>Close</button><button type="button" id="fxpass" ${fxBusy?'disabled':''}>Pass, no fix needed</button>${isAdmin()?`<button type="button" class="go" id="fxgo" ${fxPlan.length&&!fxBusy?'':'disabled'}>${fxBusy?'Working…':setNew&&cardNew?'Fix both in admin':setNew?'Fix set in admin':cardNew?'Fix card in admin':'Fix in admin'}</button>`:''}</div>`; }
+function fxOpen(r,focus){ fxBulk=null; fxRow=r; fxErr=''; fxDone=''; const s=isAdmin()&&!focus?suggest(r):{set:r.set_sport,card:r.card_sport}; fxSet=s.set; fxCard=s.card; fxLive='checking…'; $('#fxm').hidden=false; fxDraw(); const f=focus&&$('#'+focus); (f&&!f.disabled?f:$('#fxx')).focus();
+  if(isAdmin()) fxCall({step:'look',cardId:rawId(r)}).then(d=>'set '+nice(d.set)+', card type '+nice(d.type)+', card '+nice(d.card),e=>e.message).then(t=>{ if(fxRow===r&&!fxBulk){ fxLive=t; const b=[...document.querySelectorAll('#fxc p')].find(p=>p.textContent.startsWith('Admin right now')); if(b) b.lastChild.textContent=' '+t; } }); }
+async function fxGo(){
+  const r=fxRow,set=fxSet,card=fxCard,s=r.set_sport!==set,c=r.card_sport!==card;
+  fxBusy=true; fxErr=''; fxDraw();
+  try{ await fxRun(r,set,card,i=>{ fxDone=i; fxDraw(); }); fxBusy=false; $('#fxm').hidden=true; r._fx=null; dropFixed(); render(); toast([s?'Set changed to '+nice(set)+'.':'',c?r.player_name+' changed to '+nice(card)+'.':''].filter(Boolean).join(' ')+' Confirmed in admin.'); }
+  catch(e){ fxBusy=false; fxErr='Stopped: '+e.message; dropFixed(); render(); fxDraw(); }
+}
+
+/* several cards: the suggested fix for each, or the same sport for all of them */
+function bulkPlan(){ const b=fxBulk, own=b.set==='sug'&&b.card==='sug', seen=new Set(); b.skip=0; b.jobs=[];
+  b.rows.forEach(r=>{
+    const s=suggest(r), set=own?s.set:PICK.includes(b.set)?b.set:r.set_sport, card=own?s.card:PICK.includes(b.card)?b.card:r.card_sport;
+    const ds=set!==r.set_sport, dc=card!==r.card_sport;
+    if(!ds&&!dc){ b.skip++; return; }
+    if(ds&&!dc){ if(seen.has(r.set_id)) return; } if(ds) seen.add(r.set_id);
+    b.jobs.push({r,set,card,ds,dc,type:dc&&r.card_type_sport!==card,from:[r.set_sport,r.card_sport],s:''}); }); }
+function bulkOpen(){ const rows=filtered().filter(r=>state.selected.has(r.root_key)); if(!rows.length) return;
+  fxBulk={rows,set:'sug',card:'sug',jobs:[],skip:0,ran:false,stop:false}; fxErr=''; bulkPlan(); $('#fxm').hidden=false; bulkDraw(); $('#fxx').focus(); }
+function bulkDraw(){ const b=fxBulk,own=b.set==='sug',lock=fxBusy||b.ran, x=v=>`<option value="sug" ${v==='sug'?'selected':''}>Suggested for each</option><option value="keep" ${v==='keep'?'selected':''}>Don't change</option>`, sets=new Set(b.jobs.filter(j=>j.ds).map(j=>j.r.set_id)).size;
+  $('#fxc').innerHTML=`<h2 id="fxh">Fix ${b.rows.length} selected card${b.rows.length===1?'':'s'}</h2>
+  <div class="fxg">${sportSelect('bSet','Set sport','',b.set,lock,x(b.set))}${sportSelect('bCard','Card sport','',b.card,lock,x(b.card))}</div>
+  <p>${own?'Each one gets its suggested fix. Or pick a sport to use for all of them.':'Every selected card gets the sports you picked.'}${b.skip?` ${b.skip} ${own?(b.skip===1?'has':'have')+' no suggestion':(b.skip===1?'needs':'need')+' no change'} and will be skipped.`:''}</p>
+  ${sets&&!b.ran?`<p class="fxw">This changes ${sets} whole set${sets===1?'':'s'}, not just the selected cards.</p>`:''}
+  <ul class="fxs">${b.jobs.map(j=>`<li><div><b>${esc(j.dc?j.r.player_name:j.r.set_name)}</b>${j.ds?`<br>Set: ${esc(nice(j.from[0]))} → ${esc(nice(j.set))}`:''}${j.dc?`<br>Card: ${esc(nice(j.from[1]))} → ${esc(nice(j.card))}${j.type?', card type too':''}`:''}${j.e?`<div class="fxe">${esc(j.e)}</div>`:''}</div><span>${esc(j.s)}</span></li>`).join('')}</ul>
+  ${fxErr?`<p class="fxe" role="alert">${esc(fxErr)}</p>`:''}
+  <div class="fxa">${fxBusy?`<button type="button" id="bstop" ${b.stop?'disabled':''}>${b.stop?'Stopping…':'Stop after this one'}</button>`:'<button type="button" id="fxx">Close</button>'}<button type="button" class="go" id="bgo" ${lock||!b.jobs.length?'disabled':''}>${fxBusy?'Working…':'Fix in admin'}</button></div>`; }
+async function bulkGo(){
+  const b=fxBulk; let bad=0; fxBusy=true; b.ran=true;
+  for(const j of b.jobs){
+    if(b.stop||bad>1){ j.s='not run'; continue; }
+    j.s='working…'; bulkDraw(); dropFixed();
+    try{ await fxRun(j.r,j.set,j.card,()=>{}); j.s='✓ done'; bad=0; } catch(e){ j.s='failed'; j.e=e.message; bad++; }
+    j.r._fx=null; bulkDraw();
+  }
+  if(bad>1) fxErr='Stopped after two failures in a row.';
+  fxBusy=false; state.selected.clear(); dropFixed(); render(); bulkDraw();
+}
+
+async function passRow(r){ const ok=await markClicked(r.root_key); if(!ok) return; undoToast(r.root_key,r.player_name); $('#toast').firstChild.textContent='Passed '+r.player_name+' '; }
+document.addEventListener('click',async e=>{
+  const t=e.target, find=k=>state.rows.mismatch.find(r=>r.root_key===k);
+  const ps=t.closest('[data-pass]'); if(ps){ passRow(find(ps.dataset.pass)); return; }
+  if(t.id==='passSel'){ const ids=filtered().map(r=>r.root_key).filter(k=>state.selected.has(k)); const ok=(await Promise.all(ids.map(k=>markClicked(k)))).filter(Boolean).length; if(ok===ids.length) toast('Passed '+ok+' card'+(ok===1?'':'s')); return; }
+  if(t.id==='fixSel'){ bulkOpen(); return; }
+  const q=t.closest('[data-fxq]'); if(q){ FXQ=q.dataset.fxq; state.selected.clear(); render(); return; }
+  const b=t.closest('[data-fix]'); if(b){ fxOpen(find(b.dataset.fix)); return; }
+  if((t.id==='fxx'||t.id==='fxm')&&!fxBusy){ $('#fxm').hidden=true; return; }
+  if(t.id==='fxpass'){ $('#fxm').hidden=true; passRow(fxRow); return; }
+  const sp=t.closest('[data-pick]'); if(sp){ fxOpen(find(sp.dataset.row),sp.dataset.pick); return; }
+  if(t.id==='fxgo'){ fxGo(); return; }
+  if(t.id==='bgo'){ bulkGo(); return; }
+  if(t.id==='bstop'){ fxBulk.stop=true; bulkDraw(); }
+});
+document.addEventListener('change',e=>{ const t=e.target;
+  if(t.id==='fxSet'||t.id==='fxCard'){ if(t.id==='fxSet') fxSet=t.value; else fxCard=t.value; fxErr=''; fxDraw(); $('#'+t.id).focus(); }
+  if(t.id==='bSet'||t.id==='bCard'){ const b=fxBulk,k=t.id==='bSet'?'set':'card',o=k==='set'?'card':'set'; b[k]=t.value; if(t.value==='sug') b[o]='sug'; else if(b[o]==='sug') b[o]='keep'; bulkPlan(); bulkDraw(); $('#'+t.id).focus(); }
+});
+document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&!fxBusy) $('#fxm').hidden=true; });
+window.addEventListener('beforeunload',e=>{ if(fxBusy) e.preventDefault(); });
+
+
+/* ---------- history: every change made from this app ---------- */
+const H={rows:[],status:'',who:'me',kind:'',q:''};
+const H_WHAT={set:'Set sport',card_type:'Card type sport',approve:'Approve card type',finish:'Card sport',pass:'Passed',put_back:'Put back'};
+async function loadHistory(){
+  if(!H.rows.length) H.status='loading';
+  try{ const r=await fetch('/api/history'), d=await r.json().catch(()=>({})); if(!r.ok) throw new Error(d.error||'HTTP '+r.status);
+    H.rows=d.rows.map(h=>{ const c=state.rows.mismatch.find(x=>rawId(x)===h.record_id)||{}; return {...h,label:h.label||c.player_name||'',set_name:h.set_name||c.set_name||'',ac_number:h.ac_number||c.ac_number||'',url:h.url||c.url||''}; }); H.status='ok'; }
+  catch(e){ H.status=e.message; }
+}
+const hKind=h=>!h.ok?'failed':h.step==='set'?'set':['card_type','finish'].includes(h.step)?'card':'pass';
+function hShown(kind=H.kind){ const q=H.q.toLowerCase(); return H.rows.filter(h=>(H.who==='all'||h.by_email===ME.email)&&(!kind||hKind(h)===kind)&&(!q||[h.label,h.set_name,h.ac_number,h.who,h.from_sport,h.to_sport].some(v=>String(v||'').toLowerCase().includes(q)))); }
+const hTime=t=>new Intl.DateTimeFormat('en-US',{timeZone:state.tz,month:'short',day:'numeric',year:'numeric',hour:'numeric',minute:'2-digit'}).format(new Date(t));
+function renderHistory(){
+  $('#subtitle').textContent='Precision Labeling · every sport changed and every card passed from this app';
+  if(H.status!=='ok'&&!H.rows.length){ $('#view').innerHTML=`<div class="empty"><b>${H.status==='loading'?'<span class="spin go"></span>Loading history…':"Couldn't load the history"}</b>${H.status==='loading'?'':esc(H.status)+'<br><br><button class="pill" id="refreshBtn2" type="button">Try again</button>'}</div>`; return; }
+  const rows=hShown(), pill=s=>{ if(!s) return '—'; const o=sportOf(s); return `<span class="spill" style="--c:${o.c};--t:${ink(o)}">${esc(nice(s))} <span aria-hidden="true">${o.i}</span></span>`; };
+  $('#view').innerHTML=`<div class="fxq" style="padding-top:18px">${[['me','My changes'],['all','Everyone']].map(([k,l])=>`<button type="button" data-hwho="${k}" class="${H.who===k?'on':''}" aria-pressed="${H.who===k}">${l}</button>`).join('')}<input id="hq" class="hq" type="search" placeholder="Search player, set, 8AC or person" aria-label="Search history" value="${esc(H.q)}"></div>
+  <div class="fxq">${[['','All'],['set','Set sport'],['card','Card sport'],['pass','Passed'],['failed','Failed']].map(([k,l])=>`<button type="button" data-hkind="${k}" class="${H.kind===k?'on':''}" aria-pressed="${H.kind===k}">${l} (${hShown(k).length})</button>`).join('')}<button type="button" id="hcsv" ${rows.length?'':'disabled'}>Export CSV</button></div>
+  <div class="tablewrap">${rows.length?`<table class="htab"><thead><tr>${['When','Who','What','Player','Set name','8AC','From','To','Result'].map(l=>`<th class="nosort">${l}</th>`).join('')}</tr></thead><tbody>${rows.map(h=>`<tr style="--st:${h.ok?'#39FF14':'#FF5A5A'}">
+    <td class="num">${esc(hTime(h.at))}</td><td>${esc(h.who)}</td><td><b>${H_WHAT[h.step]||esc(h.step)}</b></td>
+    <td class="player">${h.step==='set'?'Whole set':h.url?`<a href="${esc(h.url)}" target="_blank" rel="noopener">${esc(h.label||'Open card')}</a>`:esc(h.label||h.record_id)}</td>
+    <td class="set">${h.step==='set'?`<b>${esc(h.set_name||h.record_id)}</b>`:esc(h.set_name||'—')}</td><td class="num">${h.step==='set'?'—':esc(h.ac_number||'—')}</td>
+    <td>${pill(h.from_sport)}</td><td>${pill(h.to_sport)}</td>
+    <td>${h.ok?'<b class="g">✓ Done</b>':`<b class="fxe">Failed</b><br>${esc(h.error)}`}</td></tr>`).join('')}</tbody></table>`:`<div class="empty"><b>${H.rows.length?'Nothing matches':'Nothing changed yet'}</b>${H.rows.length?'Try Everyone, All, or clear the search.':'Fixes and passes show up here as soon as you make them.'}</div>`}</div>`;
+}
+function historyCsv(){ const q=v=>{ v=String(v??''); if(/^[=+\-@]/.test(v)) v="'"+v; return `"${v.replace(/"/g,'""')}"`; };
+  const out=[['when','who','email','what','player','set_name','8ac','from','to','result','error','link'],...hShown().map(h=>[hTime(h.at),h.who,h.by_email,H_WHAT[h.step]||h.step,h.step==='set'?'':h.label,h.set_name,h.step==='set'?'':h.ac_number,nice(h.from_sport),nice(h.to_sport),h.ok?'done':'failed',h.error,h.url])];
+  const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([out.map(r=>r.map(q).join(',')).join('\n')],{type:'text/csv'})); a.download=`bottleneck-history-${todayISO()}.csv`; a.click(); }
+document.addEventListener('click',e=>{ const w=e.target.closest('[data-hwho]'),k=e.target.closest('[data-hkind]');
+  if(w){ H.who=w.dataset.hwho; render(); } else if(k){ H.kind=k.dataset.hkind; render(); } else if(e.target.id==='hcsv') historyCsv(); });
+document.addEventListener('input',e=>{ if(e.target.id!=='hq') return; H.q=e.target.value; const p=e.target.selectionStart; render(); const n=$('#hq'); n.focus(); n.setSelectionRange(p,p); });
+
+// Called by the sign-in screen once someone is signed in.
+window.startApp=user=>{ ME=user; SECTIONS.forEach(s=>state.status[s.id]='loading'); render();
+  Promise.all([...SECTIONS.map(s=>load(s.id)),loadClicked()]).then(()=>{ state.loadedAt=new Date(); render(); }); };
 </script>
+
+<!-- ===== Sign-in and Users. Talks to /api/auth. The API routes are what
+     protect the data; this screen only asks for the sign-in. ===== -->
+<style>
+  .au[hidden],.au [hidden]{display:none!important}
+  .au{position:fixed;inset:0;z-index:300;background:var(--bg);color:#fff;overflow:auto;font-family:var(--sans)}
+  .au-login{display:flex;align-items:center;justify-content:center;padding:24px}
+  .au-card{width:100%;max-width:400px;background:var(--panel);border:1px solid #2a3542;border-radius:14px;padding:28px}
+  .au-card img{width:64px;height:auto;display:block;margin:0 auto 14px}
+  .au h2{margin:0 0 6px;font-size:24px;letter-spacing:0;text-transform:none;color:#fff;font-family:var(--sans)}
+  .au-card h2{text-align:center}
+  .au p{margin:0 0 16px;font-size:15px;line-height:1.45;color:#fff}
+  .au-card p{text-align:center}
+  .au label{display:block;font-size:14px;font-weight:700;color:var(--green);margin:0 0 14px;text-transform:none;letter-spacing:0;font-family:var(--sans)}
+  .au input,.au select{display:block;width:100%;margin-top:6px;padding:11px 12px;font-size:16px;font-family:var(--sans);
+    background:var(--bg);color:#fff;border:1px solid #2a3542;border-radius:9px;height:auto}
+  .au input:focus-visible,.au select:focus-visible,.au button:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+  .au button{cursor:pointer;font-family:var(--sans);font-size:14px;font-weight:700;border-radius:999px;
+    padding:9px 15px;background:transparent;color:#fff;border:1px solid #2a3542;text-transform:none;letter-spacing:0;height:auto}
+  .au button:hover{border-color:var(--green)}
+  .au button.go{background:var(--green);border-color:var(--green);color:#06240A}
+  .au-card button.go{width:100%;font-size:16px;padding:12px}
+  .au-card button.lk{display:block;margin:14px auto 0;border:0;color:var(--green);text-decoration:underline}
+  .au-err{min-height:20px;margin:10px 0 0 !important;color:#FF8A8A !important;font-weight:700}
+  .au-err.ok{color:var(--green) !important}
+  .au-page{max-width:1180px;margin:0 auto;padding:26px 22px 60px}
+  .au-top{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+  .au-top>div:last-child{display:flex;gap:8px;flex-wrap:wrap}
+  .au-box{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:16px}
+  .au-add{display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap}
+  .au-add label{margin:0;flex:1 1 210px}.au-add label.sm{flex:0 1 140px}
+  .au-tw{overflow-x:auto}
+  .au table{width:100%;border-collapse:collapse;min-width:820px;font-family:var(--mono)}
+  .au th{text-align:left;padding:0;border-bottom:1px solid #1E4A2A}
+  .au th button{border:0;border-radius:6px;padding:12px 8px;font-family:var(--mono);font-size:14px;color:#fff}
+  .au th button::after{content:" \2195";color:var(--green)}
+  .au th[aria-sort=ascending] button::after{content:" \2191"}
+  .au th[aria-sort=descending] button::after{content:" \2193"}
+  .au td{padding:14px 8px;border-bottom:1px solid #1E4A2A;font-size:14px;color:#fff;vertical-align:middle;font-family:var(--mono)}
+  .au td .em{color:var(--green);margin-top:4px}
+  .au td select{width:auto;margin:0;padding:8px 10px;font-size:14px;font-weight:700;font-family:var(--mono);cursor:pointer;border-color:#1E4A2A}
+  .au td select:disabled{cursor:not-allowed;opacity:1;color:var(--green)}
+  .au td button{display:block;padding:3px 6px;margin:2px 0;border:0;border-radius:4px;font-size:14px;font-family:var(--mono);font-weight:500;text-decoration:underline;text-underline-offset:4px}
+  .au td button:hover{color:var(--green)}
+  .au td button.arm{background:#FF5C5C;color:#1A0505}
+  .au td b.no{color:#FF8A8A}
+  .au-link{display:flex;gap:10px;align-items:center;flex-wrap:wrap;border-color:var(--green)}
+  .au-link code{flex:1 1 300px;font-family:var(--mono);font-size:13px;word-break:break-all;color:#fff}
+  .au-link p{flex:1 1 100%;margin:0}
+</style>
+
+<div class="au au-login" id="auLogin">
+  <form class="au-card" id="auForm" hidden>
+    <img id="auLogo" alt="Precision Labeling">
+    <h2 id="auTitle">Sign in</h2>
+    <p id="auIntro"></p>
+    <label id="auEmailW">Email<input id="auEmail" type="email" autocomplete="username" autocapitalize="none"></label>
+    <label id="auCodeW" hidden>Setup code<input id="auCode" type="password" autocomplete="off"></label>
+    <label id="auCurW" hidden>Current password<input id="auCur" type="password" autocomplete="current-password"></label>
+    <label><span id="auPassL">Password</span><input id="auPass" type="password" autocomplete="current-password"></label>
+    <label id="auPass2W" hidden>Type it again<input id="auPass2" type="password" autocomplete="new-password"></label>
+    <button class="go" id="auGo" type="submit">Sign in</button>
+    <p class="au-err" id="auErr" role="alert"></p>
+    <button class="lk" id="auAlt" type="button" hidden></button>
+  </form>
+</div>
+
+<div class="au" id="auUsers" hidden>
+  <div class="au-page">
+    <div class="au-top">
+      <div><h2 id="auUTitle">Users</h2><p id="auUSub" style="margin:0"></p></div>
+      <div>
+        <button type="button" id="auPw">Change my password</button>
+        <button type="button" id="auOut">Sign out</button>
+        <button type="button" class="go" id="auBack">Back to cards</button>
+      </div>
+    </div>
+    <div id="auAdmin" hidden>
+      <form class="au-box au-add" id="auAdd">
+        <label>Name<input id="auNName" autocomplete="off" required></label>
+        <label>Email<input id="auNEmail" type="email" autocomplete="off" required></label>
+        <label class="sm">Role<select id="auNRole"><option value="member">Member</option><option value="admin">Admin</option></select></label>
+        <button class="go" type="submit">Add user</button>
+      </form>
+      <div class="au-box au-link" id="auLink" hidden>
+        <p id="auLinkFor"></p><code id="auLinkUrl"></code>
+        <button type="button" class="go" id="auCopy">Copy link</button>
+        <button type="button" id="auMail">Open email</button>
+      </div>
+      <p class="au-err" id="auUErr" role="alert" style="margin:0 0 10px !important"></p>
+      <div class="au-tw"><table><thead><tr id="auHead"><th data-k="name"><button type="button">User</button></th><th data-k="role"><button type="button">role</button></th><th data-k="status"><button type="button">status</button></th><th data-k="last_login"><button type="button">last sign-in</button></th><th aria-label="Actions"></th></tr></thead><tbody id="auRows"></tbody></table></div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var el = function(id){ return document.getElementById(id); };
+  var me = null, mode = "login", setupOn = false, invite = "", link = null;
+  var safe = function(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return "&#" + c.charCodeAt(0) + ";"; }); };
+
+  function call(body){
+    return window.fetch("api/auth", body ? {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(body)} : undefined)
+      .then(function(r){
+        return r.json().catch(function(){ return {}; }).then(function(d){
+          if(r.ok) return d;
+          var e = new Error(typeof d.error === "string" ? d.error : "Couldn't reach the server. Try again.");
+          e.status = r.status; throw e;
+        });
+      });
+  }
+
+  // A sign-in that ends while the page is open brings the sign-in screen back.
+  var plain = window.fetch;
+  window.fetch = function(input){
+    var url = typeof input === "string" ? input : (input && input.url) || "";
+    return plain.apply(window, arguments).then(function(r){
+      if(r.status === 401 && me && /(^|\/)api\/(?!auth)/.test(url)){ me = null; show("login", "You were signed out. Sign in again."); }
+      return r;
+    });
+  };
+
+  function show(m, note){
+    mode = m;
+    var fresh = m !== "login";
+    el("auLogo").src = document.querySelector("header .logo").src;
+    el("auUsers").hidden = true;
+    el("auLogin").hidden = false; el("auForm").hidden = false;
+    el("auTitle").textContent = {login:"Sign in", setup:"Set the admin password", invite:"Create your password", password:"Change your password"}[m];
+    el("auIntro").textContent = note || {login:"PL BottleNeck", setup:"For Alan only. Use the setup code from Vercel.", invite:"", password:"You'll be signed out on your other devices."}[m];
+    el("auEmailW").hidden = m !== "login";
+    el("auCodeW").hidden = m !== "setup";
+    el("auCurW").hidden = m !== "password";
+    el("auPass2W").hidden = !fresh;
+    el("auPassL").textContent = fresh ? "New password (10+ characters)" : "Password";
+    el("auPass").autocomplete = fresh ? "new-password" : "current-password";
+    el("auGo").textContent = m === "login" ? "Sign in" : "Save password";
+    el("auAlt").hidden = m === "login" ? !setupOn : m === "invite";
+    el("auAlt").textContent = m === "login" ? "Admin setup" : m === "password" ? "Cancel" : "Back to sign in";
+    el("auErr").textContent = "";
+    ["auPass","auPass2","auCode","auCur"].forEach(function(id){ el(id).value = ""; });
+    (m === "login" ? el("auEmail") : m === "setup" ? el("auCode") : m === "password" ? el("auCur") : el("auPass")).focus();
+  }
+  el("auAlt").onclick = function(){
+    if(mode === "password"){ el("auLogin").hidden = true; openAccount(); }
+    else show(mode === "login" ? "setup" : "login");
+  };
+
+  el("auForm").onsubmit = function(ev){
+    ev.preventDefault();
+    var pw = el("auPass").value, err = el("auErr");
+    err.textContent = "";
+    if(mode !== "login"){
+      if(pw.length < 10){ err.textContent = "Use at least 10 characters."; return; }
+      if(pw !== el("auPass2").value){ err.textContent = "The two passwords don't match."; return; }
+    }
+    el("auGo").disabled = true;
+    call(mode === "login"  ? {action:"login", email:el("auEmail").value, password:pw}
+       : mode === "setup"  ? {action:"setup", code:el("auCode").value, password:pw}
+       : mode === "invite" ? {action:"invite_accept", token:invite, password:pw}
+       : {action:"password", current:el("auCur").value, password:pw})
+      .then(function(){
+        // Reload so every panel starts from a signed-in request.
+        if(location.hash.indexOf("#invite=") === 0) history.replaceState(null, "", location.pathname + location.search);
+        location.reload();
+      })
+      .catch(function(e){ err.textContent = e.message; el("auGo").disabled = false; });
+  };
+
+  function enter(user){
+    me = user;
+    el("auLogin").hidden = true;
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "tz"; b.id = "acctbtn"; b.style.margin = "0 10px 0 auto";
+    b.textContent = me.role === "admin" ? "Users" : "My account";
+    b.title = "Signed in as " + me.name;
+    b.onclick = openAccount;
+    document.getElementById("tz").before(b);
+    window.startApp(user);
+  }
+
+  function openAccount(){
+    var admin = me.role === "admin";
+    el("auUsers").hidden = false; el("auAdmin").hidden = !admin; el("auLink").hidden = true;
+    el("auUTitle").textContent = admin ? "Users" : "My account";
+    el("auUSub").textContent = "Signed in as " + me.name + " (" + me.email + "), " + me.role;
+    if(admin) refresh();
+  }
+  el("auBack").onclick = function(){ el("auUsers").hidden = true; };
+  el("auPw").onclick   = function(){ show("password"); };
+  el("auOut").onclick  = function(){ call({action:"logout"}).then(function(){ location.reload(); }, say); };
+  function say(e){ el("auUErr").className = "au-err"; el("auUErr").textContent = e.message; }
+  var list = [], owner = "", sortKey = "name", sortUp = true;
+  function statusOf(u){
+    return !u.active ? "off" : u.has_password ? "active" : u.link_open ? "invited" : "needs invite";
+  }
+  function draw(){
+    var val = function(u){ return String((sortKey === "status" ? statusOf(u) : u[sortKey]) || "").toLowerCase(); };
+    var rows = list.slice().sort(function(a, b){
+      return (sortUp ? 1 : -1) * val(a).localeCompare(val(b)) || a.name.localeCompare(b.name);
+    });
+    document.querySelectorAll("#auHead th[data-k]").forEach(function(th){
+      th.setAttribute("aria-sort", th.getAttribute("data-k") !== sortKey ? "none" : sortUp ? "ascending" : "descending");
+    });
+    el("auRows").innerHTML = rows.map(function(u){
+      var own = u.email === owner, st = statusOf(u);
+      var act = function(what, text){ return '<button type="button" data-do="' + what + '">' + text + '</button>'; };
+      return '<tr data-email="' + safe(u.email) + '"><td><b>' + safe(u.name) + '</b><div class="em">' + safe(u.email) + '</div></td>'
+        + '<td><select data-do="role" aria-label="Role for ' + safe(u.name) + '"' + (own ? " disabled" : "") + '><option value="member">member</option><option value="admin"' + (u.role === "admin" ? " selected" : "") + '>admin</option></select></td>'
+        + '<td><b' + (st === "active" ? "" : st === "off" ? ' class="no"' : ' style="color:var(--green)"') + '>' + st + '</b></td>'
+        + '<td>' + (u.last_login ? safe(new Date(u.last_login).toLocaleString("en-US", {month:"short", day:"numeric", hour:"numeric", minute:"2-digit"})) : "never") + '</td>'
+        + '<td>' + (own ? (u.email === me.email ? "you" : "") : (u.active ? act("invite", u.has_password ? "reset password" : "get invite link") + act("off", "turn off") : act("on", "turn on")) + act("remove", "remove")) + '</td></tr>';
+    }).join("");
+  }
+  el("auHead").addEventListener("click", function(ev){
+    var th = ev.target.closest("th[data-k]"); if(!th) return;
+    var k = th.getAttribute("data-k");
+    sortUp = k === sortKey ? !sortUp : true; sortKey = k; draw();
+  });
+  function refresh(note){
+    return call({action:"users"}).then(function(d){
+      el("auUErr").className = "au-err ok"; el("auUErr").textContent = note || "";
+      list = d.users; owner = d.owner; draw();
+    }).catch(say);
+  }
+  el("auRows").addEventListener("change", function(ev){
+    if(ev.target.getAttribute("data-do") !== "role") return;
+    call({action:"update", email:ev.target.closest("tr").getAttribute("data-email"), role:ev.target.value})
+      .then(function(){ refresh("Role saved."); }, function(e){ refresh().then(function(){ say(e); }); });
+  });
+  el("auRows").addEventListener("click", function(ev){
+    var b = ev.target.closest("button[data-do]"); if(!b) return;
+    var email = b.closest("tr").getAttribute("data-email"), what = b.getAttribute("data-do");
+    if(what === "remove" && !b.classList.contains("arm")){
+      b.classList.add("arm"); b.textContent = "click again to remove";
+      setTimeout(function(){ b.classList.remove("arm"); b.textContent = "remove"; }, 3500);
+      return;
+    }
+    var flip = what === "on" || what === "off";
+    var body = {action: flip ? "update" : what, email:email};
+    if(flip) body.active = what === "on";
+    call(body).then(function(d){
+      if(what !== "invite"){ el("auLink").hidden = true; return refresh(what === "remove" ? "User removed." : what === "on" ? "Turned on." : "Turned off. They are signed out everywhere."); }
+      link = {url:location.origin.replace(/^null$/, "") + location.pathname + "#invite=" + d.token, name:d.name, email:d.email};
+      el("auLinkFor").innerHTML = "One-time link for <b>" + safe(d.name) + "</b>. It works once and expires in 7 days. Send it only to " + safe(d.email) + ".";
+      el("auLinkUrl").textContent = link.url; el("auCopy").textContent = "Copy link"; el("auLink").hidden = false;
+      el("auLink").scrollIntoView({block:"center"});
+      refresh();
+    }, say);
+  });
+  el("auCopy").onclick = function(){
+    navigator.clipboard.writeText(link.url).then(function(){ el("auCopy").textContent = "Copied"; },
+      function(){ el("auCopy").textContent = "Select the link and copy it"; });
+  };
+  el("auMail").onclick = function(){
+    location.href = "mailto:" + encodeURIComponent(link.email) + "?subject=" + encodeURIComponent("Your PL BottleNeck sign-in")
+      + "&body=" + encodeURIComponent("Hi " + link.name.split(" ")[0] + ",\n\nUse this link to create your password for the PL BottleNeck. It works once and expires in 7 days.\n\n" + link.url + "\n");
+  };
+  el("auAdd").onsubmit = function(ev){
+    ev.preventDefault();
+    var name = el("auNName").value;
+    call({action:"add", name:name, email:el("auNEmail").value, role:el("auNRole").value})
+      .then(function(){ el("auAdd").reset(); refresh(name + " added. Get their invite link below."); }, say);
+  };
+
+  // ---- start ----
+  function start(){
+    var m = /^#invite=([\w-]+)$/.exec(location.hash);
+    call().then(function(d){
+      setupOn = !!d.setup;
+      if(m){
+        invite = m[1];
+        return call({action:"invite_info", token:invite}).then(function(u){
+          show("invite", "Hi " + u.name + ". You'll sign in with " + u.email + ".");
+        }, function(e){ if(d.me) enter(d.me); else show("login", e.message); });
+      }
+      if(d.me) enter(d.me); else show("login");
+    }).catch(function(e){ show("login", e.message); });
+  }
+  window.addEventListener("hashchange", function(){ if(/^#invite=/.test(location.hash)) location.reload(); });
+  start();
+})();
+</script>
+
 </body>
 </html>

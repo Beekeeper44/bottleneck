@@ -1,44 +1,34 @@
-// Tracks which Mis-match Set cards have been opened, shared across everyone using the app.
-// GET    /api/clicked                 -> { keys: ["8812000", ...] }
-// POST   /api/clicked  {root_key}     -> mark opened (hides it for everyone)
-// DELETE /api/clicked  {root_key}     -> put it back (Undo / Put back)
-// Env: DATABASE_URL (Neon Postgres connection string)
-import { neon } from '@neondatabase/serverless';
-
-const sql = neon(process.env.DATABASE_URL);
-let ready;
-const init = () => ready ??= sql`
-  CREATE TABLE IF NOT EXISTS mismatch_clicked (
-    root_key   TEXT PRIMARY KEY,
-    section    TEXT NOT NULL DEFAULT 'mismatch',
-    clicked_at TIMESTAMPTZ NOT NULL DEFAULT now()
-  )`;
+// Rows handled in the app, shared by everyone.
+// GET    -> { keys, pass, fixed }   keys = opened (Pending Data Issue, Customer Support)
+//                                   pass = mismatches that don't need fixing
+//                                   fixed = [{ key, to }] sports changed in the last 24 hours, until Metabase catches up
+// POST   { root_key, section }      section 'pass' for a mismatch
+// DELETE { root_key }               put it back
+import { requireUser, sql } from './_auth.js';
+import { ensureStore, mark, logFix, info } from './_store.js';
 
 export default async function handler(req, res) {
-  if (!process.env.DATABASE_URL) return res.status(500).json({ error: 'DATABASE_URL is not set' });
+  const me = await requireUser(req, res);
+  if (!me) return;
   try {
-    await init();
+    await ensureStore();
     if (req.method === 'GET') {
-      const rows = await sql`SELECT root_key FROM mismatch_clicked`;
-      res.setHeader('Cache-Control', 'no-store');
-      return res.status(200).json({ keys: rows.map(r => r.root_key) });
+      const rows = await sql`select root_key, section, to_sport from mismatch_clicked
+        where section <> 'fixed' or clicked_at > now() - interval '24 hours'`;
+      const of = (f) => rows.filter(f).map((r) => r.root_key);
+      return res.status(200).json({
+        // Cards that were only opened under the old rule are not passes, so they come back to the list.
+        keys: of((r) => r.section !== 'pass' && r.section !== 'fixed' && !r.root_key.startsWith('mm-')),
+        pass: of((r) => r.section === 'pass'), fixed: rows.filter((r) => r.section === 'fixed' && r.to_sport).map((r) => ({ key: r.root_key, to: r.to_sport })) });
     }
     const body = typeof req.body === 'string' ? JSON.parse(req.body || '{}') : (req.body || {});
     const key = String(body.root_key || '').trim();
     if (!/^[\w-]{1,64}$/.test(key)) return res.status(400).json({ error: 'root_key is required' });
-
-    if (req.method === 'POST') {
-      await sql`INSERT INTO mismatch_clicked (root_key, section) VALUES (${key}, ${body.section || 'mismatch'})
-                ON CONFLICT (root_key) DO UPDATE SET clicked_at = now()`;
-      return res.status(200).json({ ok: true });
-    }
-    if (req.method === 'DELETE') {
-      await sql`DELETE FROM mismatch_clicked WHERE root_key = ${key}`;
-      return res.status(200).json({ ok: true });
-    }
+    // Passes on Mis-match Set go in the history. Opening a card on the other tabs changes nothing, so it doesn't.
+    const note = async (step) => { if (key.startsWith('mm-')) await logFix({ by: me.email, step, id: key.slice(3), ok: true, ...info(body) }); };
+    if (req.method === 'POST') { await mark(key, key.startsWith('mm-') ? 'pass' : 'opened', me.email); await note('pass'); return res.status(200).json({ ok: true }); }
+    if (req.method === 'DELETE') { await sql`delete from mismatch_clicked where root_key = ${key}`; await note('put_back'); return res.status(200).json({ ok: true }); }
     res.setHeader('Allow', 'GET, POST, DELETE');
     return res.status(405).json({ error: 'Method not allowed' });
-  } catch (e) {
-    return res.status(500).json({ error: 'Database error', detail: String(e) });
-  }
+  } catch (e) { console.error('clicked', e); return res.status(500).json({ error: 'Database error' }); }
 }

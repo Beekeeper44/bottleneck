@@ -1,1 +1,1 @@
-{ "functions": { "api/metabase.js": { "maxDuration": 60 } } }
+{ "functions": { "api/metabase.js": { "maxDuration": 60 }, "api/fix.js": { "maxDuration": 120 } } }

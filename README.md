@@ -1,35 +1,52 @@
-# PL Dashboard — Mis-match Set
+# PL BottleNeck
 
-public/index.html   the app
-api/metabase.js     runs a saved Metabase question, returns rows as JSON
-api/clicked.js      shared list of cards already opened (Neon Postgres)
+Card data queues for Precision Labeling: Mis-match Set, Pending Data Issue, Customer Support.
 
-## Setup
-1. Question ids are already set in public/index.html → SECTIONS:
-   - Mis-match Set       6351  https://arena-club.metabaseapp.com/question/6351
-   - Pending Data Issue  6310  https://arena-club.metabaseapp.com/question/6310
-   - Customer Support    7527  https://arena-club.metabaseapp.com/question/7527
-2. Make sure the API key's group can view the collections those questions live in.
-3. Vercel → Settings → Environment Variables:
-   - METABASE_HOST      https://arena-club.metabaseapp.com
-   - METABASE_API_KEY   Metabase API key with access to that question's collection
-   - DATABASE_URL       Neon connection string (table is created automatically)
-   - METABASE_ALLOWED_IDS (optional) 6351,6310,7527
-4. Deploy.
+    public/index.html   the app
+    api/metabase.js     returns rows for questions 51382, 6310 and 7527 only
+    api/clicked.js      passed / opened / just-fixed rows, shared by the team (Neon)
+    api/fix.js          changes a card or set in Arena admin (admins only)
+    api/history.js      everything changed from this app
+    api/_admin.js       admin sign-in and requests, ported from Merge Category (Riftbound)
+    api/auth.js         sign in, invites, users
+    api/_auth.js        accounts and sessions
+    api/_store.js       tables: mismatch_clicked, bn_fix_log
 
-## How opened cards work
-Clicking "Click Me" opens the card in admin and removes it from the list for everyone.
-New cards from Metabase always appear. "Opened (n)" shows removed cards with a "Put back" button.
-Without DATABASE_URL the app falls back to saving opened cards in the browser only.
+## Vercel environment variables
 
-Column names from Metabase are lowercased. Each question must return:
+| Name | Value |
+|---|---|
+| METABASE_HOST, METABASE_API_KEY | already set |
+| DATABASE_URL | Neon. Required now, sign-in needs it |
+| SUPERTOKENS_CONNECTION_URI, SUPERTOKENS_API_KEY | link the same shared variables Merge uses |
+| ADMIN_SESSION_MFA_DONE | true, same as Merge |
+| SETUP_CODE | 16+ random characters. Lets Alan set the first password. Delete it after |
 
-Mis-match Set (SECTIONS → mismatch):
-url, set_sport, card_sport, player_name, grader_name, verified_date, source, card_status, set_name (root_key optional — card id is read from the url)
+If Merge sets any other ADMIN_SESSION_* or CATEGORY_REVIEW_* variable, copy that too. METABASE_ALLOWED_IDS is no longer used.
 
-Pending Data Issue (SECTIONS → pending):
-card_url, card_status, ac8_number, cert_number, set_name, player_name, set_number, grade
+## Fix
 
-Customer Support (SECTIONS → support):
-url, order_number, status, full_name, raw, graded, total_cards, bins, pending_scan_cards
-(bins can hold several values separated by "; ", e.g. "#217; #279")
+Pick a new set sport, a new card sport, or both. Open the pop-up from the Fix button or by clicking a
+sport pill in the table. Fix selected does the same for many cards.
+
+Set sport: saves the sport on the set and reads it back. It applies to the whole set.
+
+Card sport: card type sport if needed, approve card type, rebuild label and slab images, approve review.
+The review approval saves the sport on the card. The app reads the card back and only says done when admin shows it.
+
+Both: the set goes first. If the card part fails, the set change stays and a retry only does the card.
+
+Each write first reads the live record and stops if it no longer matches the screen.
+Every attempt is saved in bn_fix_log with who, what and any error.
+Approvals show in admin as Alan Bailey, as they do from Merge.
+For 24 hours after a fix the app shows the new sports itself, while Metabase catches up.
+
+## Pass
+
+Hides a mismatch that is correct, for everyone. "Passed (n)" lists them with Put back.
+Opening a card with Click Me no longer hides it on Mis-match Set.
+
+## History
+
+The History tab lists every sport changed, every failed try, every pass and every put back: who, when, from, to.
+It reads bn_fix_log. Rows are only added, never edited or deleted. Changes made directly in admin are not in it.

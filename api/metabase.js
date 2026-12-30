@@ -1,16 +1,20 @@
-// GET /api/metabase?q=<questionId>
-// Runs a saved Metabase question and returns its rows as an array of objects.
-// Env: METABASE_HOST, METABASE_API_KEY. Optional: METABASE_ALLOWED_IDS="635,6310,7527"
-// Tries the export endpoint first (no 2,000-row cap), then falls back to the standard query endpoint.
+// GET /api/metabase?q=<questionId>   (signed-in users)
+// Runs one of this app's Metabase questions and returns its rows.
+// Env: METABASE_HOST, METABASE_API_KEY.
+// Tries the export endpoint first (no 2,000-row cap), then the standard query endpoint.
+import { requireUser } from './_auth.js';
+
+// Only these. The API key can read far more than this app should hand out.
+const QUESTIONS = new Set(['51382', '6310', '7527']);
+
 export default async function handler(req, res) {
+  if (!(await requireUser(req, res))) return;
   const host = (process.env.METABASE_HOST || '').trim().replace(/\/+$/, '');
   const key = (process.env.METABASE_API_KEY || '').trim();
   if (!host || !key) return res.status(500).json({ error: 'METABASE_HOST or METABASE_API_KEY is not set in Vercel' });
 
   const q = String(req.query.q || '');
-  if (!/^\d+$/.test(q)) return res.status(400).json({ error: 'q must be a numeric Metabase question id' });
-  const allowed = (process.env.METABASE_ALLOWED_IDS || '').split(',').map(s => s.trim()).filter(Boolean);
-  if (allowed.length && !allowed.includes(q)) return res.status(403).json({ error: `question ${q} is not in METABASE_ALLOWED_IDS` });
+  if (!QUESTIONS.has(q)) return res.status(403).json({ error: 'That question is not part of BottleNeck' });
 
   const tries = [];
   try {
@@ -52,6 +56,5 @@ export default async function handler(req, res) {
 }
 
 function send(res, rows) {
-  res.setHeader('Cache-Control', 's-maxage=30, stale-while-revalidate=60');
   return res.status(200).json(rows);
 }
