@@ -154,7 +154,7 @@ input[type=checkbox]:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .f.actions .pill{white-space:nowrap;padding:10px 18px}td.set{white-space:normal!important;min-width:190px}
 .selbar,.stamp{font-size:14px}
 td.sportcell,tbody td{font-size:14px}tbody td{padding:10px 6px}td.player{white-space:normal;min-width:140px}td.player+td{white-space:normal;min-width:130px}thead th,thead th.sorted{padding:14px 6px 8px;font:700 16px var(--sans);letter-spacing:.2px;color:#fff}thead th .arr{font-size:13px;margin-left:5px}
-.hq{flex:0 1 380px;padding:12px 20px;font:400 16px var(--sans);color:#fff;background:#0f141b;border:1.5px solid var(--green);border-radius:999px}.hq::placeholder{color:var(--green)}.htab td{padding:10px 8px}.htab .player a{color:#fff}.fxq button:disabled{opacity:.4;cursor:default}td.set{color:#fff!important}.viewbar{display:flex;gap:10px;padding:14px 0 0}.pill.on{background:var(--green);color:#0b0f14;border-color:var(--green)}
+.hq{flex:0 1 380px;padding:12px 20px;font:400 16px var(--sans);color:#fff;background:#0f141b;border:1.5px solid var(--green);border-radius:999px}.hq::placeholder{color:var(--green)}.htab td{padding:10px 8px}.htab .player a{color:#fff}.fxq button:disabled{opacity:.4;cursor:default}td.code{min-width:135px}.code .acn{white-space:normal;text-align:left;max-width:210px;overflow-wrap:break-word;line-height:1.35;font-size:14px;border-radius:14px}.bp{border:1.5px solid var(--green);border-radius:16px;padding:16px;margin:16px 0;position:sticky;top:-24px;background:#0f141b;z-index:2}.bpt{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:15px}.bpt b{font-size:19px}.bpt span{color:var(--green);font-weight:700}.bpb{display:flex;height:20px;margin:10px 0;border-radius:999px;background:#1b2530;overflow:hidden}.bpb i{background:var(--green);transition:width .3s}.bpb i.bad{background:#FF5A5A}.bpn{display:flex;align-items:center;gap:12px;margin-top:12px;font-size:15px;line-height:1.4}.fxs li.on{background:#12210f}td.set{color:#fff!important}.viewbar{display:flex;gap:10px;padding:14px 0 0}.pill.on{background:var(--green);color:#0b0f14;border-color:var(--green)}
 .cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px;padding:8px 2px 30px}
 .cc{border:2px solid var(--green);border-radius:16px;background:#0b130c;padding:12px;display:flex;flex-direction:column;gap:10px;min-width:0;color:#fff}.cc.sel{box-shadow:0 0 0 2px var(--green),0 0 20px rgba(57,255,20,.4)}
 .cct{display:flex;align-items:center;gap:8px;background:#000;border-radius:10px 10px 0 0;padding:7px 8px}.cct b{flex:1;text-align:center;font:700 15px var(--mono);letter-spacing:.5px}.cct input{margin:0}.cci{width:28px;height:28px;border-radius:8px;border:2px solid #fff;background:transparent;color:#fff;font:700 15px var(--mono);cursor:pointer}.cci:hover{background:var(--green);border-color:var(--green);color:#0b0f14}
@@ -369,7 +369,7 @@ function filtered(){
     (!f.set_sport || r.set_sport===f.set_sport) &&
     (!f.card_sport|| r.card_sport===f.card_sport) &&
     (!f.player    || has(r.player_name,f.player)) &&
-    (!f.set_name  || has(r.set_name,f.set_name)) &&
+    (!f.set_name  || has(r.set_name,f.set_name) || has(r.set_code,f.set_name)) &&
     (!f.grader    || r.grader_name===f.grader) &&
     (!f.from      || (r.verified_date && r.verified_date>=f.from)) &&
     (!f.to        || (r.verified_date && r.verified_date<=f.to)) &&
@@ -588,14 +588,14 @@ function renderMismatch(){
   const top=Object.entries(pairs).sort((a,b)=>b[1]-a[1])[0];
   const today=todayISO(); const todayCt=rows.filter(r=>r.verified_date===today).length;
   const sel=[...state.selected].filter(id=>rows.some(r=>r.root_key===id));
-  const cols=[['','nosort'],['url','nosort'],['fix','Fix'],['ac_number','8AC'],['set_sport','Set sport'],['card_sport','Card sport'],['set_name','Set name'],['player_name','Player'],['grader_name','Grader'],['verified_date','Verified'],['age','Age'],['source','Source'],['card_status','Status']];
+  const cols=[['','nosort'],['url','nosort'],['fix','Fix'],['ac_number','8AC'],['set_code','Set ID'],['set_sport','Set sport'],['card_sport','Card sport'],['set_name','Set name'],['player_name','Player'],['grader_name','Grader'],['verified_date','Verified'],['age','Age'],['source','Source'],['card_status','Status']];
 
   $('#view').innerHTML = `
   <div class="filters">
     <div class="f"><label for="f_set">Set sport</label><select id="f_set" data-f="set_sport">${opt('set_sport','',f.set_sport,sfmt)}</select></div>
     <div class="f"><label for="f_card">Card sport</label><select id="f_card" data-f="card_sport">${opt('card_sport','',f.card_sport,sfmt)}</select></div>
     <div class="f"><label for="f_player">Player</label><input id="f_player" data-f="player" placeholder="e.g. Jordan" value="${esc(f.player)}"></div>
-    <div class="f"><label for="f_setname">Set name</label><input id="f_setname" data-f="set_name" placeholder="e.g. Topps Chrome" value="${esc(f.set_name)}"></div>
+    <div class="f"><label for="f_setname">Set name</label><input id="f_setname" data-f="set_name" placeholder="Name or set ID" value="${esc(f.set_name)}"></div>
     <div class="f"><label for="f_grader">Grader</label><select id="f_grader" data-f="grader">${opt('grader_name','',f.grader,v=>v)}</select></div>
     <div class="f"><label for="f_from">Verified from</label><input id="f_from" type="date" data-f="from" value="${f.from}"></div>
     <div class="f"><label for="f_to">Verified to</label><input id="f_to" type="date" data-f="to" value="${f.to}"></div>
@@ -642,6 +642,7 @@ function renderMismatch(){
           : `<a href="${esc(r.url)}" target="_blank" rel="noopener" data-open="${esc(r.root_key)}" data-name="${esc(r.player_name)}">Click Me</a>`}</td>
         <td>${state.showClicked?'Passed':''}<span ${state.showClicked?'hidden':''} style="white-space:nowrap"><button type="button" class="fxb pass" data-pass="${esc(r.root_key)}">Pass</button> <button type="button" class="fxb ${fxOf(r).k}" data-fix="${esc(r.root_key)}">${isAdmin()?{card:'Fix card',set:'Fix set',check:'Review'}[fxOf(r).k]:'Details'}</button></span></td>
         <td>${acBtn(r.ac_number)}</td>
+        <td class="code">${acBtn(r.set_code)}</td>
         ${pickCell(r,"fxSet")}
         ${pickCell(r,"fxCard")}
         <td class="set" title="${esc(r.set_name)}">${esc(r.set_name)}</td>
@@ -704,7 +705,7 @@ document.addEventListener('input',e=>{
 function exportCsv(){
   const pend=state.section==='pending', sup=state.section==='support', rows=currentRows(),
     keys=sup?['url','order_number','status','full_name','raw','graded','total_cards','bins','pending_scan_cards']:pend?['card_url','card_status','ac8_number','cert_number','set_name','player_name','set_number','grade']
-             :['url','set_sport','card_sport','player_name','grader_name','verified_date','source','card_status','set_name','ac_number','card_type_sport','root_key'];
+             :['url','set_sport','card_sport','player_name','grader_name','verified_date','source','card_status','set_name','set_code','ac_number','card_type_sport','root_key'];
   const q=v=>`"${String(v??'').replace(/"/g,'""')}"`;
   const csv=[keys.join(','),...rows.map(r=>keys.map(k=>q(r[k])).join(','))].join('\n');
   const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'})); a.download=`${sup?'customer-support':pend?'pending-data-issue':'mismatch-set'}-${todayISO()}.csv`; a.click();
@@ -718,26 +719,39 @@ const FIXED=new Map();   // sports changed in the last 24 hours; Metabase takes 
 const PICK=['baseball','basketball','football','pokemon','one_piece','riftbound','multi_sport','boxing','combat','dc','digimon','disney','dragon_ball','game_of_thrones','garbage_pail_kids','golf','hockey','magic','marvel','media','metazoo','olympics','racing','soccer','star_trek','star_wars','tennis','volleyball','wrestling','yugioh','other'];
 const isAdmin=()=>!!ME&&ME.role==='admin';
 const rawId=r=>r.root_key.replace(/^mm-/,'');
-// Which side is probably wrong:
-//   card  - the card type already matches the set, so only this card is off (or the set is Riftbound)
-//   set   - the set really holds several sports
-//   check - the data can't say
+// The first word of a set's ID says which sport the set is. Checked against every set in admin, Dec 30 2026.
+// Admin's own list has BB BK FB PKMN MS HK SCR MAR DIS WW STRWRS UFC OP RB. The rest are codes found on existing sets.
+// GL (Grail) and SPC (Special Pack) are on admin's list too, but they are pack types, not sports, so they decide nothing.
+// MM, NS, AC and MISC are left out: those sets are saved under many sports, so the code can't decide.
+const CODES={BB:'baseball',BASEBALL:'baseball',FB:'football',FOOTBALL:'football',BK:'basketball',BKW:'basketball',BASKETBALL:'basketball',
+  SCR:'soccer',SC:'soccer',SRC:'soccer',HK:'hockey',HKY:'hockey',MS:'multi_sport',PKMN:'pokemon',PKM:'pokemon',POKEMON:'pokemon',OP:'one_piece','YGO!':'yugioh',YGO:'yugioh',
+  RB:'riftbound',MTG:'magic',DBS:'dragon_ball',DBSH:'dragon_ball',DBZ:'dragon_ball',DGMN:'digimon',MTZOO:'metazoo',DIS:'disney',DIS100:'disney',
+  STRWRS:'star_wars',STWRS:'star_wars',STWARS:'star_wars',SW:'star_wars',STREK:'star_trek',STRTRK:'star_trek',MAR:'marvel',DC:'dc',GPK:'garbage_pail_kids',GBPK:'garbage_pail_kids',
+  WW:'wrestling',WWE:'wrestling',WWF:'wrestling',AEW:'wrestling',WRS:'wrestling',UFC:'combat',BOX:'boxing',BX:'boxing',NSCR:'racing',NCSR:'racing',F1:'racing',RC:'racing',GLF:'golf',GOLF:'golf',TEN:'tennis'};
+const codeOf=r=>String(r.set_code||'').trim().split(/\s+/)[0].toUpperCase();
+const codeSport=r=>Object.hasOwn(CODES,codeOf(r))?CODES[codeOf(r)]:'';
+// What to suggest. The set ID code goes first.
+//   set   - the code says the set has the wrong sport (or, with no code, the set really holds several sports)
+//   card  - the set is right and only this card is off
+//   check - a person has to look
 function fxOf(r){
   if(r._fx) return r._fx;
   const mix=String(r.set_mix||'').split(' ').filter(Boolean).map(a=>{ const i=a.lastIndexOf(':'); return [a.slice(0,i),Number(a.slice(i+1))]; });
-  const n=Number(r.set_cards)||0, ss=norm(r.set_sport), type=norm(r.card_type_sport)!==ss;
-  const share=((mix.find(m=>m[0]===ss)||[])[1]||0)/(n||1), others=mix.filter(m=>m[0]!=='none'&&m[0]!==ss).length;
-  let k='check';
-  if(ss==='disney'||/do not slab|garbage/i.test(r.set_name||'')||!r.card_type_id) k='check';
-  else if(!type||ss==='riftbound') k='card';
-  else if(others>=2&&share<.9&&n>=5) k='set';
-  return r._fx={k,type,mix,n};
+  const n=Number(r.set_cards)||0, ss=norm(r.set_sport), type=norm(r.card_type_sport)!==ss, code=codeOf(r), says=codeSport(r), S=nice(r.set_sport);
+  const share=((mix.find(m=>m[0]===ss)||[])[1]||0)/(n||1), others=mix.filter(m=>m[0]!=='none'&&m[0]!==ss).length, mixed=others>=2&&share<.9&&n>=5;
+  let k='check', to='multi_sport', why="No suggestion. The data can't say which side is wrong, so look at the card first.";
+  if(/do not slab/i.test(r.set_name||'')||!r.card_type_id) why='No suggestion. Look at the card first.';
+  else if(says&&says!==ss){ k='set'; to=says; why=`Suggested: change the set to ${nice(says)}. Its ID starts with ${code}, which means ${nice(says)}.`; }
+  else if(ss==='riftbound'||(!type&&ss!=='disney'&&!/garbage/i.test(r.set_name||''))){ k='card'; why=`Suggested: change the card to ${S}. ${says?`The set ID starts with ${code}, so the set is right.`:'The set looks right.'} ${type?'The card type and the card still have the old sport.':'Only this card is off.'}`; }
+  else if(says) why=`Check by hand. The set ID starts with ${code}, so ${S} is right for the set. But the card is tagged ${nice(r.card_sport)}. Change the card, or pass it if it really is a ${nice(r.card_sport)} card.`;
+  else if(mixed&&ss!=='disney') { k='set'; why='Suggested: change the set to multi sport. It has several sports in it.'; }
+  return r._fx={k,to,why,type,mix,n};
 }
 // What the suggested fix would leave the set and the card as.
-const suggest=r=>{ const k=fxOf(r).k; return {set:k==='set'?'multi_sport':r.set_sport, card:k==='card'?r.set_sport:r.card_sport}; };
+const suggest=r=>{ const x=fxOf(r); return {set:x.k==='set'?x.to:r.set_sport, card:x.k==='card'?r.set_sport:r.card_sport}; };
 const matched=(set,card)=>norm(set)===norm(card)||['multi_sport','other'].includes(norm(set));
 function fxPills(){ const open=state.rows.mismatch.filter(r=>!state.clicked.has(r.root_key)), n=k=>open.filter(r=>!k||fxOf(r).k===k).length;
-  return `<div class="fxq">${[['','All'],['card','Card is wrong'],['set','Set should be multi-sport'],['check','Check by hand']].map(([k,l])=>`<button type="button" data-fxq="${k}" class="${FXQ===k?'on':''}">${l} (${n(k)})</button>`).join('')}</div>`; }
+  return `<div class="fxq">${[['','All'],['card','Card is wrong'],['set','Set is wrong'],['check','Check by hand']].map(([k,l])=>`<button type="button" data-fxq="${k}" class="${FXQ===k?'on':''}">${l} (${n(k)})</button>`).join('')}</div>`; }
 function dropFixed(){ state.rows.mismatch=state.rows.mismatch.filter(r=>{
   const s=FIXED.get('set-'+r.set_id), c=FIXED.get(r.root_key);
   if(s&&s!==r.set_sport){ r.set_sport=s; r._fx=null; }
@@ -781,6 +795,7 @@ function cardGrid(rows){ return `<div class="cgrid">${rows.map(r=>{ const on=sta
     <button type="button" class="ccp" data-info="${esc(r.root_key)}" aria-label="Open ${esc(r.player_name)}">${img(pics(r,true)[0],'Front of '+r.player_name)}</button>
     <h3>${esc(r.player_name)}</h3>
     <p>${esc(r.set_name)}${r.set_number?` · <b>#${esc(r.set_number)}</b>`:''}</p>
+    ${r.set_code?`<div class="ccf"><span>Set ID ${acBtn(r.set_code)}</span></div>`:''}
     <div><span class="st" style="--st:${st.c}">${esc(titleCase(r.card_status))}</span></div>
     <dl><dt>Set</dt><dd>${pickPill(r,'fxSet')}</dd><dt>Card</dt><dd>${pickPill(r,'fxCard')}</dd><dt>Card type</dt><dd>${okPill(r.card_type_task_status)}</dd><dt>Review</dt><dd>${okPill(r.review_task_status)}</dd></dl>
     ${subs(r)}
@@ -803,15 +818,13 @@ let fxPlan=[];
 function fxDraw(){ const r=fxRow,x=fxOf(r),off=fxBusy||!isAdmin();
   if(!fxBusy) fxPlan=fxSteps();
   const setNew=fxSet!==r.set_sport, cardNew=fxCard!==r.card_sport, ok=matched(fxSet,fxCard), at=fxPlan.findIndex(s=>s[0]===fxDone);
-  const why=x.k==='card'?'Suggested: change the card. '+(x.type?'The card type and the card still have the old sport.':'The set and card type agree, only this card is off.')
-    :x.k==='set'?'Suggested: change the set to multi sport. It has several sports in it.':"No suggestion. The data can't say which side is wrong, so look at the card first.";
   const wrong=setNew&&!matched(fxSet,'')?x.mix.filter(m=>m[0]!=='none'&&m[0]!==norm(fxSet)).reduce((a,m)=>a+m[1],0):0;
   const list=filtered(), at0=list.indexOf(r), [front,back]=pics(r,PIC.slab), row=(k,v)=>`<dt>${k}</dt><dd>${v}</dd>`;
   $('#fxc').className='fxc big'; $('#fxc').innerHTML=`<div class="fxd"><div class="fxpics ${PIC.dark?'dark':''}"><figure><figcaption>Front</figcaption>${img(front,'Front of '+r.player_name)}</figure><figure><figcaption>Back</figcaption>${img(back,'Back of '+r.player_name)}</figure></div>
   <div class="fxside"><h2 id="fxh">${esc(r.player_name)}</h2><p>${esc(r.set_name)}</p>
   <div class="fxg">${sportSelect('fxSet','Set sport',r.set_sport,fxSet,off)}${sportSelect('fxCard','Card sport',r.card_sport,fxCard,off)}</div>
   ${isAdmin()?'':'<p><b class="g">Only admins can change the set or card. You can pass it.</b></p>'}
-  <p>${why}</p><p><b class="g">Cards in this set:</b> ${x.mix.slice(0,5).map(m=>esc(nice(m[0]))+' '+m[1].toLocaleString()).join(', ')}</p>
+  <p>${esc(x.why)}</p>${r.set_code?`<p><b class="g">Set ID:</b> ${acBtn(r.set_code)}</p>`:''}<p><b class="g">Cards in this set:</b> ${x.mix.slice(0,5).map(m=>esc(nice(m[0]))+' '+m[1].toLocaleString()).join(', ')}</p>
   ${isAdmin()?`<p><b class="g">Admin right now:</b> ${esc(fxLive)}</p>`:''}
   ${wrong&&!fxBusy?`<p class="fxw">This changes the whole set. ${wrong.toLocaleString()} card${wrong===1?' in it has':'s in it have'} another sport and won't match ${esc(nice(fxSet))}.</p>`:''}
   ${cardNew&&r.card_type_sport!==fxCard&&!fxBusy?'<p class="fxw">The card type changes too. Every copy of this card uses it.</p>':''}
@@ -844,23 +857,35 @@ function bulkPlan(){ const b=fxBulk, own=b.set==='sug'&&b.card==='sug', seen=new
 function bulkOpen(){ const rows=filtered().filter(r=>state.selected.has(r.root_key)); if(!rows.length) return;
   fxBulk={rows,set:'sug',card:'sug',jobs:[],skip:0,ran:false,stop:false}; fxErr=''; bulkPlan(); $('#fxm').hidden=false; bulkDraw(); $('#fxx').focus(); }
 function bulkDraw(){ const b=fxBulk,own=b.set==='sug',lock=fxBusy||b.ran, x=v=>`<option value="sug" ${v==='sug'?'selected':''}>Suggested for each</option><option value="keep" ${v==='keep'?'selected':''}>Don't change</option>`, sets=new Set(b.jobs.filter(j=>j.ds).map(j=>j.r.set_id)).size;
-  $('#fxc').className='fxc'; $('#fxc').innerHTML=`<h2 id="fxh">Fix ${b.rows.length} selected card${b.rows.length===1?'':'s'}</h2>
-  <div class="fxg">${sportSelect('bSet','Set sport','',b.set,lock,x(b.set))}${sportSelect('bCard','Card sport','',b.card,lock,x(b.card))}</div>
-  <p>${own?'Each one gets its suggested fix. Or pick a sport to use for all of them.':'Every selected card gets the sports you picked.'}${b.skip?` ${b.skip} ${own?(b.skip===1?'has':'have')+' no suggestion':(b.skip===1?'needs':'need')+' no change'} and will be skipped.`:''}</p>
+  $('#fxc').className='fxc'; $('#fxc').innerHTML=`<h2 id="fxh">Fix ${b.rows.length} selected card${b.rows.length===1?'':'s'}</h2>${b.ran?bulkBar(b):''}
+  ${b.ran?'':`<div class="fxg">${sportSelect('bSet','Set sport','',b.set,lock,x(b.set))}${sportSelect('bCard','Card sport','',b.card,lock,x(b.card))}</div>
+  <p>${own?'Each one gets its suggested fix. Or pick a sport to use for all of them.':'Every selected card gets the sports you picked.'}${b.skip?` ${b.skip} ${own?(b.skip===1?'has':'have')+' no suggestion':(b.skip===1?'needs':'need')+' no change'} and will be skipped.`:''}</p>`}
   ${sets&&!b.ran?`<p class="fxw">This changes ${sets} whole set${sets===1?'':'s'}, not just the selected cards.</p>`:''}
-  <ul class="fxs">${b.jobs.map(j=>`<li><div><b>${esc(j.dc?j.r.player_name:j.r.set_name)}</b>${j.ds?`<br>Set: ${esc(nice(j.from[0]))} → ${esc(nice(j.set))}`:''}${j.dc?`<br>Card: ${esc(nice(j.from[1]))} → ${esc(nice(j.card))}${j.type?', card type too':''}`:''}${j.e?`<div class="fxe">${esc(j.e)}</div>`:''}</div><span>${esc(j.s)}</span></li>`).join('')}</ul>
+  <ul class="fxs">${b.jobs.map(j=>`<li class="${j.on?'on':''}"><div><b>${esc(j.dc?j.r.player_name:j.r.set_name)}</b>${j.ds?`<br>Set: ${esc(nice(j.from[0]))} → ${esc(nice(j.set))}`:''}${j.dc?`<br>Card: ${esc(nice(j.from[1]))} → ${esc(nice(j.card))}${j.type?', card type too':''}`:''}${j.e?`<div class="fxe">${esc(j.e)}</div>`:''}</div><span>${esc(j.s)}</span></li>`).join('')}</ul>
   ${fxErr?`<p class="fxe" role="alert">${esc(fxErr)}</p>`:''}
   <div class="fxa">${fxBusy?`<button type="button" id="bstop" ${b.stop?'disabled':''}>${b.stop?'Stopping…':'Stop after this one'}</button>`:'<button type="button" id="fxx">Close</button>'}<button type="button" class="go" id="bgo" ${lock||!b.jobs.length?'disabled':''}>${fxBusy?'Working…':'Fix in admin'}</button></div>`; }
+const STEP_TEXT={set:'Changing the set',card_type:'Changing the card type',approve:'Approving the card type',finish:'Publishing pictures and approving the review',done:'Done'};
+const clock=ms=>{ const s=Math.max(0,Math.round(ms/1000)); return s<60?s+' sec':Math.floor(s/60)+' min '+String(s%60).padStart(2,'0')+' sec'; };
+function bulkTime(b){ const did=b.jobs.filter(j=>j.s==='✓ done'||j.s==='failed').length, left=b.jobs.length-did, gone=(b.t1||Date.now())-b.t0;
+  return b.t1?'Took '+clock(gone):clock(gone)+' so far'+(did&&left&&!b.stop?' · about '+clock((b.tl-b.t0)/did*left-(Date.now()-b.tl))+' left':''); }
+function bulkBar(b){ const n=b.jobs.length, ok=b.jobs.filter(j=>j.s==='✓ done').length, bad=b.jobs.filter(j=>j.s==='failed').length, did=ok+bad, cur=b.jobs.find(j=>j.on), pct=Math.round(did/n*100);
+  return `<div class="bp"><div class="bpt"><b>${fxBusy?did+' of '+n+' finished':bad||did<n?ok+' of '+n+' fixed':'All '+n+' fixed'}</b><b>${pct}%</b></div>
+  <div class="bpb" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}" aria-label="Fix progress"><i style="width:${ok/n*100}%"></i><i class="bad" style="width:${bad/n*100}%"></i></div>
+  <div class="bpt"><span>✓ ${ok} fixed · ${bad} failed · ${n-did} ${fxBusy?'left':'not run'}</span><span id="bpTime">${bulkTime(b)}</span></div>
+  ${cur?`<div class="bpn"><span class="spin go"></span><div><b>${esc(cur.dc?cur.r.player_name:cur.r.set_name)}</b><br>${STEP_TEXT[cur.step]||'Starting'}…</div></div>`:''}</div>`; }
 async function bulkGo(){
-  const b=fxBulk; let bad=0; fxBusy=true; b.ran=true;
+  const b=fxBulk; let bad=0; fxBusy=true; b.ran=true; b.t0=b.tl=Date.now(); b.t1=0;
+  const tick=setInterval(()=>{ const e=$('#bpTime'); if(e) e.textContent=bulkTime(b); },1000);
+  const show=()=>{ bulkDraw(); const li=document.querySelector('#fxc li.on'); if(li) li.scrollIntoView({block:'nearest'}); };
   for(const j of b.jobs){
     if(b.stop||bad>1){ j.s='not run'; continue; }
-    j.s='working…'; bulkDraw(); dropFixed();
-    try{ await fxRun(j.r,j.set,j.card,()=>{}); j.s='✓ done'; bad=0; } catch(e){ j.s='failed'; j.e=e.message; bad++; }
-    j.r._fx=null; bulkDraw();
+    j.on=true; j.s='working…'; dropFixed(); show();
+    try{ await fxRun(j.r,j.set,j.card,s=>{ j.step=s; show(); }); j.s='✓ done'; bad=0; } catch(e){ j.s='failed'; j.e=e.message; bad++; }
+    j.on=false; b.tl=Date.now(); j.r._fx=null; show();
   }
+  clearInterval(tick); b.t1=Date.now();
   if(bad>1) fxErr='Stopped after two failures in a row.';
-  fxBusy=false; state.selected.clear(); dropFixed(); render(); bulkDraw();
+  fxBusy=false; state.selected.clear(); dropFixed(); render(); bulkDraw(); $('#fxc').scrollTop=0;
 }
 
 async function passRow(r){ const ok=await markClicked(r.root_key); if(!ok) return; undoToast(r.root_key,r.player_name); $('#toast').firstChild.textContent='Passed '+r.player_name+' '; }

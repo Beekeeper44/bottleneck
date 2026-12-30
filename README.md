@@ -60,6 +60,16 @@ Cards shows each card's picture, subgrades, sports, order and value. Table shows
 Click a picture to open front and back with all details. Left and right arrows move between cards.
 Pictures, subgrades, order and value come from question 51382.
 
+## Suggestions
+
+The first word of the set ID says which sport the set is (BB baseball, OP one piece, MS multi sport). The list is
+CODES in public/index.html. If the code and the set's sport differ, the app suggests fixing the set. If they agree and
+only the card is off, it suggests fixing the card. If the card type is off too, a person has to look (Riftbound excepted).
+GL (Grail) and SPC (Special Pack) are pack types, so they suggest nothing.
+MM, NS, AC and MISC are not used, because those sets are saved under many sports.
+
+Fix selected shows progress: how many are finished, failed and left, the current step and the time left.
+
 ## Pass
 
 Hides a mismatch that is correct, for everyone. "Passed (n)" lists them with Put back.
