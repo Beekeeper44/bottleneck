@@ -34,6 +34,12 @@ Set sport: saves the sport on the set and reads it back. It applies to the whole
 Card sport: card type sport if needed, approve card type, rebuild label and slab images, approve review.
 The review approval saves the sport on the card. The app reads the card back and only says done when admin shows it.
 
+The order is Merge's: set sport, card type sport, approve card type, publish label and slab pictures, approve review.
+
+Grades are locked. Overall, centering, corners, edges, surface and auto are read from the card right before the write,
+sent back exactly as they were, and checked again after. If two sources disagree, nothing is written. If a grade
+changed, the fix is reported as failed.
+
 Both: the set goes first. If the card part fails, the set change stays and a retry only does the card.
 
 Admin's card record leaves out its set, card type, subset and parallel IDs. The app looks them up in the live

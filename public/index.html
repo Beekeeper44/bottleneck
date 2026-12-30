@@ -797,7 +797,7 @@ const sportSelect=(id,label,cur,val,off,extra='')=>{ const o=sportOf(PICK.includ
   return `<label class="fxp" style="--c:${o.c};--t:${ink(o)}"><span>${label}</span><select id="${id}" ${off?'disabled':''}>${extra}${list.map(s=>`<option value="${esc(s)}" ${s===val?'selected':''}>${esc(nice(s))} ${sportOf(s).i}${s===cur?' (now)':''}</option>`).join('')}</select></label>`; };
 function fxSteps(){ const r=fxRow,out=[];
   if(fxSet!==r.set_sport) out.push(['set','Change set from '+nice(r.set_sport)+' to '+nice(fxSet),'change']);
-  if(fxCard!==r.card_sport) out.push(['card_type',r.card_type_sport===fxCard?'Card type is already '+nice(fxCard):'Change card type from '+nice(r.card_type_sport||'none')+' to '+nice(fxCard),r.card_type_sport===fxCard?'skip':'change'],['approve','Approve card type','approve'],['finish','Rebuild images, approve review and confirm the card reads '+nice(fxCard),'publish']);
+  if(fxCard!==r.card_sport) out.push(['card_type',r.card_type_sport===fxCard?'Card type is already '+nice(fxCard):'Change card type from '+nice(r.card_type_sport||'none')+' to '+nice(fxCard),r.card_type_sport===fxCard?'skip':'change'],['approve','Approve card type','approve'],['finish','Publish pictures, approve review, then confirm the card reads '+nice(fxCard)+' and the grades did not change','publish']);
   return out; }
 let fxPlan=[];
 function fxDraw(){ const r=fxRow,x=fxOf(r),off=fxBusy||!isAdmin();
@@ -816,6 +816,7 @@ function fxDraw(){ const r=fxRow,x=fxOf(r),off=fxBusy||!isAdmin();
   ${wrong&&!fxBusy?`<p class="fxw">This changes the whole set. ${wrong.toLocaleString()} card${wrong===1?' in it has':'s in it have'} another sport and won't match ${esc(nice(fxSet))}.</p>`:''}
   ${cardNew&&r.card_type_sport!==fxCard&&!fxBusy?'<p class="fxw">The card type changes too. Every copy of this card uses it.</p>':''}
   ${fxPlan.length?`<ul class="fxs">${fxPlan.map((s,i)=>`<li>${i+1}. ${esc(s[1])}<span>${fxBusy&&at>i?'✓ done':fxBusy&&at===i?'working…':s[2]}</span></li>`).join('')}</ul>
+  ${cardNew?`<p><b class="g">Grades stay the same:</b> overall ${num(r.overall)}, centering ${num(r.centering)}, corners ${num(r.corners)}, edges ${num(r.edges)}, surface ${num(r.surface)}</p>`:''}
   ${ok||fxBusy?'':'<p class="fxw">The set and card still won\'t match, so this stays on the list.</p>'}`:isAdmin()?'<p class="g"><b>Pick a new set sport, card sport, or both.</b></p>':''}
   ${fxErr?`<p class="fxe" role="alert">${esc(fxErr)}</p>`:''}
   ${subs(r)}
@@ -828,7 +829,7 @@ function fxOpen(r,focus){ fxBulk=null; fxRow=r; fxErr=''; fxDone=''; const s=isA
 async function fxGo(){
   const r=fxRow,set=fxSet,card=fxCard,s=r.set_sport!==set,c=r.card_sport!==card;
   fxBusy=true; fxErr=''; fxDraw();
-  try{ await fxRun(r,set,card,i=>{ fxDone=i; fxDraw(); }); fxBusy=false; $('#fxm').hidden=true; r._fx=null; dropFixed(); render(); toast([s?'Set changed to '+nice(set)+'.':'',c?r.player_name+' changed to '+nice(card)+'.':''].filter(Boolean).join(' ')+' Confirmed in admin.'); }
+  try{ await fxRun(r,set,card,i=>{ fxDone=i; fxDraw(); }); fxBusy=false; $('#fxm').hidden=true; r._fx=null; dropFixed(); render(); toast([s?'Set changed to '+nice(set)+'.':'',c?r.player_name+' changed to '+nice(card)+'.':''].filter(Boolean).join(' ')+(c?' Grades unchanged.':'')+' Confirmed in admin.'); }
   catch(e){ fxBusy=false; fxErr='Stopped: '+e.message; dropFixed(); render(); fxDraw(); }
 }
 

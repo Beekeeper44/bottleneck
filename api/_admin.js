@@ -97,7 +97,10 @@ let liveParam = null;
 const IDS = ['setId', 'cardTypeId', 'subsetId', 'parallelId'];
 const TEXT = ['year', 'endYear', 'brand', 'searchBrand', 'setName', 'setNumber', 'subset', 'insert', 'parallelName', 'parallelNumber', 'parallelTotal',
   'playerName', 'team', 'labelPlayerName', 'labelSetName', 'labelParallel', 'rarity', 'holo', 'promo', 'edition', 'isFullArt', 'isRookie', 'isRelic', 'language'];
-const FROM_LIVE = new Set([...IDS, ...TEXT]);
+const GRADES = ['overall', 'centering', 'corners', 'edges', 'surface', 'signature'];
+const FROM_LIVE = new Set([...IDS, ...TEXT, ...GRADES]);
+const grade = (v) => (v == null || v === '' ? null : Number(v));
+const gradesOf = (r) => Object.fromEntries(GRADES.map((k) => [k, grade(r[k])]));
 const camel = (k) => k.toLowerCase().replace(/_([a-z0-9])/g, (_, c) => c.toUpperCase());
 async function liveRow(id) {
   const stop = (why) => new Error(`Could not look up this card's set (${why}). Nothing was changed.`);
@@ -129,11 +132,17 @@ async function liveRow(id) {
   const row = d[0] && Object.fromEntries(Object.entries(d[0]).map(([k, v]) => [camel(k), v]));
   if (!row || row.id !== id) throw stop('the card was not found');   // never act on another card's row
   if (!row.setId || !row.cardTypeId) throw stop('the card has no set or no card type');
+  if (GRADES.some((k) => !(k in row))) throw stop('the grades are missing from the lookup');
   return row;
 }
 export async function getCard(id) {
   const [card, live] = await Promise.all([read('cards', id), liveRow(id)]);
   for (const k of IDS) if (live[k]) card[k] = live[k];
+  // Grades are locked to what the card has right now. If the two sources disagree, stop.
+  for (const k of GRADES) {
+    if (card[k] !== undefined && grade(card[k]) !== grade(live[k])) throw new Error(`This card's ${k} grade reads ${card[k]} in one place and ${live[k]} in another. Nothing was changed.`);
+    card[k] = grade(live[k]);
+  }
   for (const k of TEXT) if (card[k] == null && live[k] != null) card[k] = live[k];
   return card;
 }
@@ -208,7 +217,7 @@ const asset = (u) => { const m = typeof u === 'string' && u.match(/^https:\/\/st
 // Rebuild the images, then approve the review. The review approval is the step
 // that saves the new sport on the card.
 export async function publishAndApprove(card, sport) {
-  const id = card.id, reviews = (await tasksOf(id)).filter((t) => isKind(t, 'review')), last = lastGrade(reviews);
+  const id = card.id, kept = gradesOf(card), reviews = (await tasksOf(id)).filter((t) => isKind(t, 'review')), last = lastGrade(reviews);
   if (!reviews[0]) throw new Error('This card has no review task to approve.');
   const c = { ...card, }; fillFromGrade(c, last); c.sport = sport;
   const links = {};
@@ -227,10 +236,17 @@ export async function publishAndApprove(card, sport) {
 
   const fixed = await stamp(id, reviews[0].id), body = {};
   for (const k of REVIEW_GRADE) body[k] = k in fixed ? fixed[k] : k in links ? links[k] : c[k] !== undefined ? c[k] : last[k] !== undefined && !FROM_LIVE.has(k) ? last[k] : null;
+  Object.assign(body, kept);          // the same grades the card had, never recalculated
   body.side ??= 'none'; body.sport = sport;
   approved(await call('POST', '/grades/review', body));
 
   let now;
-  for (const wait of [250, 1000, 2500, 4000]) { await new Promise((z) => setTimeout(z, wait)); now = await read('cards', id); if (now.sport === sport) return now; }
+  for (const wait of [250, 1000, 2500, 4000]) { await new Promise((z) => setTimeout(z, wait)); now = await read('cards', id); if (now.sport === sport) break; }
+  if (now?.sport === sport) {
+    const live = await liveRow(id).catch(() => ({}));
+    const off = GRADES.filter((k) => { const v = now[k] !== undefined ? now[k] : live[k]; return v !== undefined && grade(v) !== kept[k]; });
+    if (off.length) throw new Error(`Check this card: its grades changed (${off.map((k) => `${k} was ${kept[k] ?? 'blank'}, now ${now[k] ?? live[k] ?? 'blank'}`).join(', ')}).`);
+    return now;
+  }
   throw new Error(`The review was approved, but the card still reads "${now?.sport}".`);
 }
